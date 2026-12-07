@@ -321,6 +321,16 @@ img.big{width:100%;border-radius:18px;display:block;max-height:60vh;object-fit:c
 .card > .swrow:first-of-type{border-top:0}
 input[type=time]{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:16px;color:var(--fg)}
 .banner + .banner,.banner + .card{margin-top:0}
+
+/* ===== navigation 2 niveaux ===== */
+.tabs{padding:6px 0 10px}
+.tab{padding:9px 12px;font-size:13.5px}
+.tabs{gap:5px}
+#bnav{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;justify-content:space-around;gap:2px;background:var(--surface);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px))}
+.bn{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;border-radius:16px;padding:6px 2px;color:var(--muted);font-size:11px;font-weight:800}
+.bn[aria-current="true"]{color:var(--accent);background:var(--surface2)}
+.fab{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
+#view{padding-bottom:150px}
 </style>
 </head>
 <body>
@@ -335,6 +345,7 @@ input[type=time]{width:100%;background:var(--bg);border:1px solid var(--line);bo
   <nav class="tabs" role="tablist" aria-label="Sections" id="tabs"></nav>
   <main id="view" class="stack"></main>
 </div>
+<nav id="bnav" aria-label="Rubriques"></nav>
 
 <button class="fab" id="fab" data-act="fab" hidden><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 2v14M2 9h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span id="fabLabel">Ajouter</span></button>
 
@@ -853,11 +864,7 @@ var VIEWS={tableau:viewTableau,mois:viewMois,annee:viewAnnee,routine:viewRoutine
 var TABS=[["tableau","Tableau"],["mois","Mois"],["annee","Année"],["routine","Routine"],["croissance","Croissance"],["photos","Photos"],["wash","Wash day"],["styles","Styles"],["stock","Stock"],["paiements","Budget"],["carnet","Carnet"]];
 function render(){
   renderHead();
-  var tb=$("tabs"),sl=tb.scrollLeft;
-  tb.innerHTML=TABS.map(function(t){return'<button class="tab" role="tab" data-act="tab" data-tab="'+t[0]+'" aria-selected="'+(ui.tab===t[0])+'">'+t[1]+"</button>"}).join("");
-  tb.scrollLeft=sl;
-  var sel=tb.querySelector('[aria-selected="true"]');
-  if(sel&&(sel.offsetLeft<tb.scrollLeft||sel.offsetLeft+sel.offsetWidth>tb.scrollLeft+tb.clientWidth))tb.scrollLeft=sel.offsetLeft-(tb.clientWidth-sel.offsetWidth)/2;
+  navRender();
   $("view").innerHTML=VIEWS[ui.tab]();
   var fab=$("fab");
   var fb=fabInfo();
@@ -1882,6 +1889,25 @@ function xInput(e){
   }
   return false;
 }
+
+/* ===== navigation regroupée : 5 rubriques en bas, sous-onglets en haut ===== */
+var GROUPS=[
+ {g:"home",l:"Accueil",tabs:[["tableau","Tableau"]],i:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'},
+ {g:"agenda",l:"Agenda",tabs:[["mois","Mois"],["annee","Année"],["routine","Routine"]],i:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/>'},
+ {g:"suivi",l:"Suivi",tabs:[["croissance","Croissance"],["photos","Photos"],["wash","Wash day"],["styles","Styles"]],i:'<path d="M4 18l5-6 4 3 7-9"/><path d="M15 6h5v5"/>'},
+ {g:"produits",l:"Produits",tabs:[["stock","Stock"],["paiements","Budget"]],i:'<path d="M9 3h6v3H9zM8 6h8l1 3v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9z"/>'},
+ {g:"carnet",l:"Carnet",tabs:[["carnet","Carnet"]],i:'<path d="M6 3h11a2 2 0 0 1 2 2v16H8a2 2 0 0 1-2-2z"/><path d="M6 19a2 2 0 0 1 2-2h11M10 8h6"/>'}
+];
+function groupOf(tab){for(var i=0;i<GROUPS.length;i++)for(var j=0;j<GROUPS[i].tabs.length;j++)if(GROUPS[i].tabs[j][0]===tab)return GROUPS[i];return GROUPS[0]}
+function navRender(){
+  var g=groupOf(ui.tab),tb=$("tabs"),bn=$("bnav");
+  tb.hidden=g.tabs.length<2;
+  tb.innerHTML=g.tabs.length<2?"":g.tabs.map(function(t){return'<button class="tab" role="tab" data-act="tab" data-tab="'+t[0]+'" aria-selected="'+(ui.tab===t[0])+'">'+t[1]+"</button>"}).join("");
+  if(bn)bn.innerHTML=GROUPS.map(function(x){
+    return'<button class="bn" data-act="goTab" data-tab="'+(x.g===g.g?ui.tab:(lastIn[x.g]||x.tabs[0][0]))+'" data-g="'+x.g+'" aria-current="'+(x.g===g.g)+'"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+x.i+'</svg><span>'+x.l+'</span></button>'}).join("");
+  lastIn[g.g]=ui.tab;
+}
+var lastIn={};
 
 render();cloud="local";setStatus();registerSW();persistStore();
 })();
