@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Carnet Cheveux 2027</title>
-<meta name="description" content="Mon calendrier de soins capillaires pour 2027">
+<meta name="description" content="Mon journal de croissance et de soins capillaires pour 2027">
 <meta name="theme-color" content="#F4E9DD" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#1F1410" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Cheveux 2027">
+<meta name="apple-mobile-web-app-title" content="Couronne">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
 @font-face{font-family:"Fraunces";src:url("fraunces-latin-soft-normal.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
@@ -245,6 +245,82 @@ legend{font-size:13px;font-weight:700;color:var(--muted);padding:0;margin-bottom
 .sugg{display:flex;flex-wrap:wrap;gap:6px}
 .chkline{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--fg);font-weight:700;margin:0}
 .chkline input{width:22px;height:22px;accent-color:var(--accent);flex:none}
+
+/* ===== v3 ===== */
+.tab{white-space:nowrap}
+.banner{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:var(--blush);border-radius:20px;padding:14px 16px}
+.banner p{margin:0;flex:1 1 200px;min-width:0;font-weight:700}
+.banner .btn{padding:8px 16px;font-size:14px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{display:flex;flex-direction:column;gap:3px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:14px;min-width:0}
+.tl{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tv{font-family:var(--font-display);font-variation-settings:"SOFT" 100;font-weight:600;font-size:24px;line-height:1.15;overflow-wrap:anywhere}
+.ts{font-size:13px;color:var(--muted)}
+.up{color:var(--c-hydrate);font-weight:800}
+.down{color:var(--warn);font-weight:800}
+.ilist{display:flex;flex-direction:column}
+.irow{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.ilist .irow:first-child{border-top:0}
+.irow > div:first-child{min-width:0}
+.ival{display:flex;align-items:center;gap:8px;flex:none}
+.nm{font-variant-numeric:tabular-nums;font-weight:800;font-size:13px}
+.seg{display:flex;gap:3px}
+.seg i{display:block;width:16px;height:8px;border-radius:99px;background:var(--surface2)}
+.seg i.on{background:var(--accent)}
+.ch3{font-size:15px;font-weight:700;margin:14px 0 4px;color:var(--muted)}
+.chart{width:100%;height:auto;display:block}
+.cg-grid{stroke:var(--line);stroke-width:1}
+.cg-axis{fill:var(--muted);font:700 10px var(--font-body)}
+.cg-line{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.cg-area{fill:var(--accent);fill-opacity:.12}
+.cg-dot{fill:var(--accent)}
+.cg-dot.last{stroke:var(--bg);stroke-width:2}
+.cg-goal{stroke:var(--c-braids);stroke-width:1.5;stroke-dasharray:5 4}
+.cg-bar{fill:var(--accent)}
+.cg-bar.dim{fill:var(--surface2)}
+.cg-val{fill:var(--fg);font:800 10px var(--font-body);text-anchor:middle}
+.tblwrap{overflow-x:auto;margin-top:8px}
+.tbl{border-collapse:collapse;width:100%;min-width:430px;font-variant-numeric:tabular-nums;font-size:13px}
+.tbl th{text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:8px;border-top:1px solid var(--line);white-space:nowrap}
+.tbl td:first-child{font-weight:800}
+.report dl{margin:12px 0 0;display:flex;flex-direction:column;gap:10px}
+.report dt{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.report dd{margin:2px 0 0;overflow-wrap:anywhere}
+.hl{margin:14px 0 0;background:var(--blush);border-radius:16px;padding:10px 14px;font-weight:700}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--surface2);font-size:12px;font-weight:800;color:var(--fg);flex:none}
+.pill.ok{background:var(--blush);color:var(--accent)}
+.rrow{display:flex;flex-direction:column;gap:6px}
+.rhd{display:flex;justify-content:space-between;align-items:center}
+.lbl2{font-weight:800;font-size:14px}
+.rate{display:flex;gap:6px}
+.rc{position:relative;flex:1;margin:0}
+.rc input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+.rc span{display:grid;place-items:center;height:42px;border-radius:99px;border:1px solid var(--line);background:var(--bg);font-weight:800;color:var(--fg)}
+.rc input:checked + span{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.rc input:focus-visible + span{outline:2px solid var(--accent);outline-offset:2px}
+.rcap{min-height:1.4em;margin:0}
+.phgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ph{position:relative;aspect-ratio:3/4;max-width:100%;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--surface2);padding:0;display:block;width:100%}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph.empty{border:1.5px dashed var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--muted);font-weight:800;background:transparent}
+.ph .plus{font-size:30px;line-height:1}
+.ph .cap{position:absolute;left:8px;bottom:8px;background:rgba(40,22,14,.72);color:#FBF1E6;font-size:12px;font-weight:800;padding:3px 10px;border-radius:99px}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cmp figure{margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}
+.cmp figcaption{font-size:13px;color:var(--muted)}
+.cmp figcaption b{display:block;color:var(--fg);font-size:15px}
+img.big{width:100%;border-radius:18px;display:block;max-height:60vh;object-fit:contain;background:var(--surface2)}
+.chk-list{margin:10px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:4px}
+.trow{display:flex;gap:6px;align-items:center}
+.trow input{flex:1;min-width:0}
+.ibtn{width:38px;height:38px;border-radius:50%;border:0;background:var(--surface2);color:var(--accent);font-weight:800;font-size:18px;flex:none;line-height:1}
+.ibtn:disabled{opacity:.35;cursor:default}
+.swrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-weight:700}
+.swrow span:first-child{min-width:0}
+.card > .swrow:first-of-type{border-top:0}
+input[type=time]{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:16px;color:var(--fg)}
+.banner + .banner,.banner + .card{margin-top:0}
 </style>
 </head>
 <body>
@@ -337,7 +413,7 @@ function defaultRules(){return{
   braids:{on:false,every:6,days:[5],start:"2027-01-09",title:"Tresses"},
   pay:{on:false,day:5,amount:"",title:"Produits cheveux"}
 }}
-function defaultState(){return{v:1,updated:0,events:[],rules:defaultRules(),why:"",notes:[],months:{},currency:"$",products:[]}}
+function defaultState(){return{v:1,updated:0,events:[],rules:defaultRules(),why:"",notes:[],months:{},currency:"$",products:[],growth:[],washes:[],washTpl:defWash(),styles:[],inv:[],exp:[],photos:[],rem:defRem(),goal:null,reportSeen:"",lastBackup:""}}
 function normalize(x){
   var s=defaultState();
   if(!x||typeof x!=="object")return s;
@@ -349,14 +425,84 @@ function normalize(x){
   s.why=typeof x.why==="string"?x.why:"";
   s.currency=(typeof x.currency==="string"&&x.currency)?x.currency.slice(0,6):"$";
   s.products=Array.isArray(x.products)?x.products.filter(function(p){return p&&typeof p.name==="string"}).map(function(p){return{id:String(p.id||uid()),name:p.name.slice(0,60),qty:Math.max(1,parseInt(p.qty,10)||1),price:Math.max(0,Number(p.price)||0),buys:Array.isArray(p.buys)?p.buys.map(function(b){return{d:String((b&&b.d)||""),p:Math.max(0,Number(b&&b.p)||0)}}):[]}}):[];
+  normV2(x,s);
   s.updated=Number(x.updated)||0;
   return s;
 }
+/* ===================== v3 : constantes et migration des données (avant le chargement de l'état) ===================== */
+var APP_VER="3";
+var IND=[
+  {k:"breakage",l:"Casse",s:["Beaucoup de casse","Pas mal de casse","Un peu de casse","Très peu de casse","Aucune casse"]},
+  {k:"shedding",l:"Chute",s:["Très forte","Forte","Moyenne","Faible","Très faible"]},
+  {k:"moisture",l:"Hydratation",s:["Très sec","Sec","Moyen","Bon","Très bien hydraté"]},
+  {k:"scalp",l:"Cuir chevelu",s:["Très irrité","Irrité","Moyen","Bon","Très sain"]},
+  {k:"ends",l:"Pointes",s:["Très abîmées","Abîmées","Moyennes","Bonnes","Très saines"]}
+];
+var ANGLES=[["front","Face"],["back","Dos"],["left","Côté gauche"],["right","Côté droit"],["top","Dessus"]];
+var INVCAT=[["shampoo","Shampoing"],["cond","Après-shampoing"],["deep","Soin profond / masque"],["leave","Leave-in"],["cream","Crème hydratante"],["oil","Huile / scellant"],["style","Gel / coiffant"],["protein","Protéines"],["scalp","Cuir chevelu"],["tool","Outils / accessoires"],["other","Autre"]];
+var EXPCAT={salon:"Salon / tresses",tools:"Outils",treat:"Soin en salon",other:"Autre"};
+var SRC={list:"Liste de produits",stock:"Stock",style:"Coiffures",other:"Autres dépenses",pay:"Paiements planifiés"};
+var STATUS={use:"En cours",new:"Pas encore ouvert",done:"Terminé"};
+var REP={yes:"Je rachète",maybe:"Peut-être",no:"Non"};
+var STYLE_IDEAS=["Box braids","Knotless braids","Twists","Cornrows","Bantu knots","Perruque","Crochet braids","Faux locs"];
+var DEFAULT_WASH=["Pré-poo","Shampoing","Soin profond","Leave-in","Crème hydratante","Scellage à l'huile"];
+var ANG=ANGLES.map(function(a){return a[0]});
+var INVK=INVCAT.map(function(c){return c[0]});
+var EXPK=Object.keys(EXPCAT);
+
+function ar(a){return Array.isArray(a)?a:[]}
+function numOf(v){var n=parseFloat(String(v==null?"":v).replace(",",".").replace(/\s/g,""));return isFinite(n)?n:null}
+function dOk(v){return /^\d{4}-\d{2}-\d{2}$/.test(String(v))?String(v):""}
+function r15(v){var n=parseInt(v,10);return(n>=1&&n<=5)?n:null}
+function oneOf(v,list,def){return list.indexOf(v)>-1?v:def}
+function txt(v,n){return String(v==null?"":v).slice(0,n||1000)}
+function defWash(){return DEFAULT_WASH.map(function(l,i){return{id:"w"+i,l:l}})}
+function defRem(){return{inApp:true,time:"08:00",monthly:true,types:{hydrate:true,wash:true,braids:true,pay:false}}}
+
+/* Complète l'état avec les nouvelles données. Les anciennes données ne sont jamais modifiées. */
+function normV2(x,s){
+  s.v=2;
+  s.growth=ar(x.growth).filter(function(g){return g&&dOk(g.date)}).map(function(g){
+    var h={},l=numOf(g.len);
+    IND.forEach(function(i){var v=g.h&&r15(g.h[i.k]);if(v)h[i.k]=v});
+    return{id:String(g.id||uid()),date:g.date,len:(l!=null&&l>0&&l<400)?l:null,h:h,note:txt(g.note)};
+  });
+  s.washes=ar(x.washes).filter(function(w){return w&&dOk(w.date)}).map(function(w){
+    var m=numOf(w.min);
+    return{id:String(w.id||uid()),date:w.date,
+      steps:ar(w.steps).filter(function(t){return t&&typeof t.l==="string"}).map(function(t){return{l:t.l.slice(0,60),d:!!t.d}}),
+      min:(m>0&&m<1000)?Math.round(m):null,rate:r15(w.rate),note:txt(w.note)};
+  });
+  var tpl=ar(x.washTpl).filter(function(t){return t&&typeof t.l==="string"&&t.l.trim()}).map(function(t){return{id:String(t.id||uid()),l:t.l.trim().slice(0,60)}});
+  s.washTpl=tpl.length?tpl:defWash();
+  s.styles=ar(x.styles).filter(function(t){return t&&typeof t.name==="string"&&t.name.trim()&&dOk(t.install)}).map(function(t){
+    return{id:String(t.id||uid()),name:t.name.trim().slice(0,60),install:t.install,planned:dOk(t.planned),removal:dOk(t.removal),
+      noteIn:txt(t.noteIn),noteOut:txt(t.noteOut),after:r15(t.after),cost:Math.max(0,numOf(t.cost)||0)};
+  });
+  s.inv=ar(x.inv).filter(function(i){return i&&typeof i.name==="string"&&i.name.trim()}).map(function(i){
+    return{id:String(i.id||uid()),name:i.name.trim().slice(0,80),brand:txt(i.brand,60),cat:oneOf(i.cat,INVK,"other"),date:dOk(i.date),
+      price:Math.max(0,numOf(i.price)||0),status:oneOf(i.status,["use","new","done"],"use"),perf:r15(i.perf),rep:oneOf(i.rep,["yes","maybe","no"],""),
+      note:txt(i.note),budget:i.budget!==false};
+  });
+  s.exp=ar(x.exp).filter(function(e){return e&&dOk(e.date)&&numOf(e.amount)>0}).map(function(e){
+    return{id:String(e.id||uid()),date:e.date,cat:oneOf(e.cat,EXPK,"other"),label:txt(e.label,80),amount:numOf(e.amount)};
+  });
+  s.photos=ar(x.photos).filter(function(p){return p&&typeof p.id==="string"&&p.id&&/^\d{4}-\d{2}$/.test(p.month)&&ANG.indexOf(p.angle)>-1}).map(function(p){
+    return{id:p.id,month:p.month,angle:p.angle,date:dOk(p.date)||TODAY,note:txt(p.note,500),w:Number(p.w)||0,h:Number(p.h)||0};
+  });
+  var r=(x.rem&&typeof x.rem==="object")?x.rem:{},dr=defRem();
+  s.rem={inApp:r.inApp!==false,time:/^\d{2}:\d{2}$/.test(r.time||"")?r.time:dr.time,monthly:r.monthly!==false,types:{}};
+  Object.keys(dr.types).forEach(function(k){s.rem.types[k]=(r.types&&typeof r.types[k]==="boolean")?r.types[k]:dr.types[k]});
+  var gl=numOf(x.goal);s.goal=(gl>0&&gl<400)?gl:null;
+  s.reportSeen=typeof x.reportSeen==="string"?x.reportSeen.slice(0,10):"";
+  s.lastBackup=dOk(x.lastBackup);
+}
+
 var LS="carnet-cheveux-2027-v1";
 function lsRead(){try{var t=localStorage.getItem(LS);return t?JSON.parse(t):null}catch(e){return null}}
-function lsWrite(o){try{localStorage.setItem(LS,JSON.stringify(o))}catch(e){}}
+function lsWrite(o){try{localStorage.setItem(LS,JSON.stringify(o));return true}catch(e){return false}}
 var S=normalize(lsRead());
-var ui={tab:"mois",month:IN_YEAR?parseInt(TODAY.slice(5,7),10)-1:0,bilan:IN_YEAR?parseInt(TODAY.slice(5,7),10)-1:0};
+var ui={tab:"tableau",month:IN_YEAR?parseInt(TODAY.slice(5,7),10)-1:0,bilan:IN_YEAR?parseInt(TODAY.slice(5,7),10)-1:0};
 
 /* ---------- sauvegarde ---------- */
 var rev=0,savedRev=0,timer=null,queue=Promise.resolve(),dbDoc=null,cloud="loading",saveErr=false;
@@ -371,15 +517,15 @@ function setStatus(){
   $("status").textContent=t;
 }
 function touch(){
-  S.updated=Date.now();rev++;setStatus();
+  S.updated=Date.now();rev++;saveErr=!lsWrite(S);setStatus();
   clearTimeout(timer);timer=setTimeout(flush,600);
 }
 function flush(){clearTimeout(timer);queue=queue.then(doSave)}
 function doSave(){
   if(!dirty())return;
   var r=rev,body=JSON.parse(JSON.stringify(S));
-  lsWrite(body);
-  if(!dbDoc){savedRev=r;saveErr=false;setStatus();return}
+  var okw=lsWrite(body);
+  if(!dbDoc){savedRev=r;saveErr=!okw;setStatus();return}
   return dbDoc.set(body).then(function(){savedRev=r;saveErr=false;setStatus()},function(e){
     if(e&&e.code==="invalid_argument"){dbDoc=null;cloud="local";savedRev=r;saveErr=false}
     else saveErr=true;
@@ -387,6 +533,7 @@ function doSave(){
   });
 }
 document.addEventListener("visibilitychange",function(){if(document.hidden&&dirty())flush()});
+window.addEventListener("pagehide",function(){if(dirty())flush()});
 function hasContent(s){return s.events.length>0||s.products.length>0||s.why||s.notes.length>0||Object.keys(s.months).length>0}
 function initCloud(){
   Promise.resolve().then(function(){
@@ -600,7 +747,8 @@ function payCard(){
     '<div class="two"><div><label for="pd">Jour du mois</label><select id="pd" data-f="day">'+opts+'</select></div><div><label for="pa">Montant ('+esc(S.currency)+')</label><input type="text" inputmode="decimal" id="pa" data-f="amount" value="'+esc(r.amount)+'" placeholder="0"></div></div>'+
     '<p class="count" data-count></p></div></section>';
 }
-function viewRoutine(){
+function viewRoutine(){return viewRoutine0()+reminderCard()}
+function viewRoutine0(){
   return '<div class="card"><h2>Ma routine</h2><p class="muted" style="margin:6px 0 0">Règle ici tes soins récurrents, puis ajoute-les d\'un coup à ton calendrier 2027. Tu pourras toujours déplacer ou supprimer un rendez-vous à la main.</p></div>'+
     weeklyCard("hydrate")+weeklyCard("wash")+weeklyCard("braids")+payCard()+
     '<div class="bar"><button class="btn primary" data-act="apply">Mettre à jour mon calendrier</button><p>Les soins déjà cochés ou modifiés à la main ne sont pas touchés. Les autres sont recalculés avec tes réglages.</p></div>';
@@ -698,55 +846,26 @@ function viewCarnet(){
   return '<section class="card"><h2>Mon pourquoi</h2><label for="why" style="margin-top:8px">Les mots à relire les jours de flemme</label><textarea id="why" placeholder="Pourquoi je prends soin de mes cheveux en 2027 : longueur, santé, confiance, plaisir…">'+esc(S.why)+"</textarea></section>"+
     '<section class="card"><h2>Bilan du mois</h2><div class="mchips" style="margin-top:10px" role="group" aria-label="Choisir le mois">'+chips+'</div><label for="bilan">'+MONTHS[bm]+" : comment vont mes cheveux ? Qu'est-ce qui a marché ?</label><textarea id=\"bilan\">"+esc(S.months[bm]||"")+"</textarea></section>"+
     '<section class="card"><h2>Mes notes d\'encouragement</h2><label for="noteText" style="margin-top:8px">Une victoire, une astuce, un message à toi-même</label><textarea id="noteText" placeholder="Ex. : Mes bouts sont enfin moins secs."></textarea><div style="margin-top:10px"><button class="btn primary" data-act="addnote">Ajouter la note</button></div>'+
-    (notes.length?'<div style="margin-top:12px">'+notes.map(function(n){return'<div class="note"><div><p>'+esc(n.text)+"</p><small>"+esc(cap(fDay.format(parse(n.date))))+'</small></div><button class="link" data-act="delnote" data-id="'+n.id+'" aria-label="Supprimer cette note">Supprimer</button></div>'}).join("")+"</div>":"")+"</section>"+(PWA?backupCard():"");
+    (notes.length?'<div style="margin-top:12px">'+notes.map(function(n){return'<div class="note"><div><p>'+esc(n.text)+"</p><small>"+esc(cap(fDay.format(parse(n.date))))+'</small></div><button class="link" data-act="delnote" data-id="'+n.id+'" aria-label="Supprimer cette note">Supprimer</button></div>'}).join("")+"</div>":"")+"</section>"+backupCard();
 }
 
-function backupCard(){
-  return '<section class="card"><h2>Sauvegarde</h2><p class="muted" style="margin:6px 0 0">Tes données restent sur ce téléphone. Fais une sauvegarde de temps en temps, surtout si tu changes d\'appareil.</p>'+
-    '<div class="actions" style="margin-top:12px"><button class="btn primary" data-act="exportFile">Télécharger</button><button class="btn" data-act="exportCopy">Copier</button></div>'+
-    '<label for="imp" style="margin-top:16px">Restaurer depuis un fichier</label><input type="file" id="imp" accept=".json,application/json">'+
-    '<label for="impText" style="margin-top:12px">Ou colle ta sauvegarde ici</label><textarea id="impText" placeholder="Colle ici le texte copié"></textarea>'+
-    '<div style="margin-top:10px"><button class="btn" data-act="importText">Restaurer</button></div></section>';
-}
-function exportJSON(){return JSON.stringify(S,null,1)}
-function doExportFile(){
-  try{
-    var blob=new Blob([exportJSON()],{type:"application/json"}),a=document.createElement("a");
-    a.href=URL.createObjectURL(blob);a.download="carnet-cheveux-2027.json";document.body.appendChild(a);a.click();
-    setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1000);toast("Sauvegarde téléchargée");
-  }catch(e){toast("Téléchargement impossible, utilise Copier")}
-}
-function doExportCopy(){
-  var txt=exportJSON();
-  function fallback(){var ta=$("impText");if(ta){ta.value=txt;ta.focus();ta.select()}toast("Texte placé plus bas : copie-le")}
-  try{navigator.clipboard.writeText(txt).then(function(){toast("Sauvegarde copiée")},fallback)}catch(e){fallback()}
-}
-var impArm=null;
-function doImport(btn){
-  var ta=$("impText"),txt=ta?ta.value.trim():"",obj;
-  try{obj=JSON.parse(txt)}catch(e){toast("Ce texte n'est pas une sauvegarde valide");return}
-  if(!obj||!Array.isArray(obj.events)){toast("Ce texte n'est pas une sauvegarde valide");return}
-  if(!btn.dataset.armed){
-    btn.dataset.armed="1";btn.classList.add("armed");btn.textContent="Confirmer : remplacer mes données";
-    clearTimeout(impArm);impArm=setTimeout(function(){if(btn.isConnected){delete btn.dataset.armed;btn.classList.remove("armed");btn.textContent="Restaurer"}},5000);
-    return;
-  }
-  S=normalize(obj);touch();render();toast("Sauvegarde restaurée");
-}
-function registerSW(){try{if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator.serviceWorker.register("sw.js")}catch(e){}}
-function persistStore(){try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}}
-
-var VIEWS={mois:viewMois,annee:viewAnnee,routine:viewRoutine,paiements:viewPaiements,carnet:viewCarnet};
-var TABS=[["mois","Mois"],["annee","Année"],["routine","Routine"],["paiements","Budget"],["carnet","Carnet"]];
+var VIEWS={tableau:viewTableau,mois:viewMois,annee:viewAnnee,routine:viewRoutine,croissance:viewCroissance,photos:viewPhotos,wash:viewWash,styles:viewStyles,stock:viewStock,paiements:viewBudget,carnet:viewCarnet};
+var TABS=[["tableau","Tableau"],["mois","Mois"],["annee","Année"],["routine","Routine"],["croissance","Croissance"],["photos","Photos"],["wash","Wash day"],["styles","Styles"],["stock","Stock"],["paiements","Budget"],["carnet","Carnet"]];
 function render(){
   renderHead();
-  $("tabs").innerHTML=TABS.map(function(t){return'<button class="tab" role="tab" data-act="tab" data-tab="'+t[0]+'" aria-selected="'+(ui.tab===t[0])+'">'+t[1]+"</button>"}).join("");
+  var tb=$("tabs"),sl=tb.scrollLeft;
+  tb.innerHTML=TABS.map(function(t){return'<button class="tab" role="tab" data-act="tab" data-tab="'+t[0]+'" aria-selected="'+(ui.tab===t[0])+'">'+t[1]+"</button>"}).join("");
+  tb.scrollLeft=sl;
+  var sel=tb.querySelector('[aria-selected="true"]');
+  if(sel&&(sel.offsetLeft<tb.scrollLeft||sel.offsetLeft+sel.offsetWidth>tb.scrollLeft+tb.clientWidth))tb.scrollLeft=sel.offsetLeft-(tb.clientWidth-sel.offsetWidth)/2;
   $("view").innerHTML=VIEWS[ui.tab]();
   var fab=$("fab");
-  fab.hidden=!(ui.tab==="mois"||ui.tab==="annee"||ui.tab==="paiements");
-  $("fabLabel").textContent=ui.tab==="paiements"?"Produit":"Ajouter";
+  var fb=fabInfo();
+  fab.hidden=!fb;
+  if(fb)$("fabLabel").textContent=fb.label;
   if(ui.tab==="routine")["hydrate","wash","braids","pay"].forEach(updateCount);
   setStatus();
+  afterRender();
 }
 function updateCount(t){
   var card=document.querySelector('[data-rule="'+t+'"]');if(!card)return;
@@ -775,13 +894,14 @@ function closeSheet(){
 }
 function renderSheet(){
   var ss=sheetState;
+  if(ss.kind&&SHEETS[ss.kind]){var sh=SHEETS[ss.kind];$("sheetTitle").textContent=sh.title(ss);$("sheetList").innerHTML="";$("sheetForm").innerHTML=sh.form(ss);hydratePhotos($("sheetForm"));return}
   if(ss.kind==="product"){$("sheetTitle").textContent=ss.editId?"Modifier le produit":"Nouveau produit";$("sheetList").innerHTML="";renderProdForm();return}
   $("sheetTitle").textContent=ss.editId?"Modifier":cap(fLong.format(parse(ss.date)));
   renderSheetList();renderForm();
 }
 function renderSheetList(){
   var box=$("sheetList");
-  if(sheetState.kind==="product"){box.innerHTML="";return}
+  if(sheetState.kind){box.innerHTML="";return}
   if(sheetState.editId){box.innerHTML="";return}
   var evs=S.events.filter(function(e){return e.date===sheetState.date}).sort(evSort);
   box.innerHTML=evs.length?'<div class="rows">'+evs.map(function(e){return row(e,{date:false})}).join("")+"</div>":'<p class="muted" style="margin:0">Rien de prévu ce jour-là.</p>';
@@ -829,7 +949,7 @@ document.addEventListener("click",function(e){
     case"prev":ui.month=Math.max(0,ui.month-1);render();break;
     case"next":ui.month=Math.min(11,ui.month+1);render();break;
     case"day":openSheet(b.dataset.date);break;
-    case"fab":if(ui.tab==="paiements")openProduct();else openSheet(defaultDate());break;
+    case"fab":var fb2=fabInfo();if(fb2)fb2.run();break;
     case"newPay":openSheet(defaultDate(),null,"pay");break;
     case"toggle":ev=findEv(id);if(ev){ev.done=!ev.done;touch();render();if(sheetState)renderSheetList()}break;
     case"edit":ev=findEv(id);if(ev)openSheet(ev.date,ev.id);break;
@@ -857,11 +977,13 @@ document.addEventListener("click",function(e){
     case"bilan":ui.bilan=Number(b.dataset.m);render();break;
     case"addnote":var ta=$("noteText"),tx=ta.value.trim();if(tx){S.notes.push({id:uid(),date:TODAY,text:tx});touch();render();toast("Note ajoutée")}else ta.focus();break;
     case"delnote":S.notes=S.notes.filter(function(x){return x.id!==id});touch();render();break;
+    default:if(ACTS[a])ACTS[a](b);
   }
 });
 function onInput(e){
   var t=e.target;
-  if(t.id==="imp"&&t.files&&t.files[0]){var fr=new FileReader();fr.onload=function(){var ta=$("impText");if(ta){ta.value=String(fr.result||"");toast("Fichier chargé. Appuie sur Restaurer.")}};fr.readAsText(t.files[0]);return}
+  if(t.id==="imp"&&t.files&&t.files[0]){readImportFile(t.files[0]);return}
+  if(xInput(e))return;
   if(t.id==="why"){S.why=t.value;touch();return}
   if(t.id==="bilan"){S.months[ui.bilan]=t.value;touch();return}
   if(t.id==="cur"){S.currency=t.value.trim().slice(0,6)||"$";touch();return}
@@ -890,7 +1012,7 @@ function onInput(e){
 }
 document.addEventListener("input",onInput);
 document.addEventListener("change",onInput);
-document.addEventListener("submit",function(e){if(e.target.id==="evForm"){e.preventDefault();submitForm(e.target)}else if(e.target.id==="prodForm"){e.preventDefault();submitProd(e.target)}});
+document.addEventListener("submit",function(e){if(e.target.id==="evForm"){e.preventDefault();submitForm(e.target)}else if(e.target.id==="prodForm"){e.preventDefault();submitProd(e.target)}else if(e.target.dataset&&e.target.dataset.sheet&&SHEETS[e.target.dataset.sheet]){e.preventDefault();SHEETS[e.target.dataset.sheet].submit(e.target,sheetState)}});
 document.addEventListener("keydown",function(e){
   if($("sheet").hidden)return;
   if(e.key==="Escape"){closeSheet();return}
@@ -903,8 +1025,865 @@ document.addEventListener("keydown",function(e){
   }
 });
 
-render();
-if(PWA){cloud="local";setStatus();registerSW();persistStore()}else{initCloud()}
+/* ===================== v3 : calculs, graphiques et vues ===================== */
+var fNF=new Intl.NumberFormat("fr-FR",{maximumFractionDigits:1});
+function fN(n,d){return d==null?fNF.format(n):new Intl.NumberFormat("fr-FR",{maximumFractionDigits:d}).format(n)}
+function cm(n){return fN(n)+" cm"}
+function dlt(n,u){return(n>0?"+":n<0?"−":"±")+fN(Math.abs(n))+(u?" "+u:"")}
+var fDY=new Intl.DateTimeFormat("fr-FR",{day:"numeric",month:"short",year:"numeric"});
+function dfmt(s){return s?fDY.format(parse(s)):""}
+function dshort(s){return s?cap(fDay.format(parse(s))):""}
+function ago(d){var n=dayDiff(d,TODAY);return n===0?"aujourd'hui":n<0?"dans "+(-n)+" jour"+(n<-1?"s":""):n===1?"hier":"il y a "+n+" jours"}
+function mLabel(mk){var p=mk.split("-");return MONTHS[parseInt(p[1],10)-1]+" "+p[0]}
+var MSHORT=["Jan","Fév","Mar","Avr","Mai","Juin","Juil","Août","Sep","Oct","Nov","Déc"];
+function mShort(mk){var p=mk.split("-");return MSHORT[parseInt(p[1],10)-1]+" "+p[0].slice(2)}
+function moneyRaw(n){return new Intl.NumberFormat("fr-FR",{maximumFractionDigits:2}).format(Number(n)||0)+" "+S.currency}
+function opts(list,sel){return list.map(function(o){var v=o[0],l=o[1];return'<option value="'+esc(v)+'"'+(v===sel?" selected":"")+">"+esc(l)+"</option>"}).join("")}
+function monthEnd(mk){var p=mk.split("-");return iso(Number(p[0]),Number(p[1])-1,new Date(Number(p[0]),Number(p[1]),0).getDate())}
+function byDateDesc(a,b){return a.date<b.date?1:a.date>b.date?-1:0}
+
+/* ---------- croissance ---------- */
+function sortedGrowth(){return S.growth.slice().sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0})}
+function lenEntries(){return sortedGrowth().filter(function(g){return g.len!=null})}
+function monthGrowth(){var m={};sortedGrowth().forEach(function(g){m[g.date.slice(0,7)]=g});return m}
+function gScore(g){var v=[],t=0;IND.forEach(function(i){if(g.h[i.k])v.push(g.h[i.k])});if(!v.length)return null;v.forEach(function(x){t+=x});return Math.round(t/v.length*20)}
+function scoreEntries(){return sortedGrowth().filter(function(g){return gScore(g)!=null})}
+function lastKnown(k){var cur=null,prev=null;sortedGrowth().forEach(function(g){if(g.h[k]){prev=cur;cur=g.h[k]}});return{cur:cur,prev:prev}}
+
+/* ---------- soins, wash days, coiffures ---------- */
+function washDates(){var s={};S.washes.forEach(function(w){s[w.date]=1});S.events.forEach(function(e){if(e.type==="wash"&&e.done)s[e.date]=1});return Object.keys(s).sort()}
+function lastWash(){var d="";washDates().forEach(function(x){if(x<=TODAY)d=x});return d}
+function nextWash(){var n="";S.events.forEach(function(e){if(e.type==="wash"&&!e.done&&e.date>=TODAY&&(!n||e.date<n))n=e.date});return n}
+function curStyle(){var c=null;S.styles.forEach(function(s){if(!s.removal&&s.install<=TODAY&&(!c||s.install>c.install))c=s});return c}
+function styleDays(s){var end=s.removal||TODAY;return end<s.install?null:dayDiff(s.install,end)}
+function styleDaysIn(s,mk){var a=mk+"-01",b=monthEnd(mk),st=s.install>a?s.install:a,en=s.removal||TODAY;if(en>b)en=b;return en<st?0:dayDiff(st,en)+1}
+function careStat(mk){var ev=S.events.filter(function(e){return CARE.indexOf(e.type)>-1&&e.date.slice(0,7)===mk}),d=ev.filter(function(e){return e.done}).length;return{total:ev.length,done:d,pct:ev.length?Math.round(d/ev.length*100):null}}
+function durText(n){if(n==null)return"";if(n<14)return n+" jour"+(n>1?"s":"");var w=Math.round(n/7);return n+" jours (≈ "+w+" semaines)"}
+
+/* ---------- budget ---------- */
+function budgetEntries(){
+  var out=[];
+  S.products.forEach(function(p){p.buys.forEach(function(b){if(b.p>0)out.push({d:b.d||TODAY,a:b.p,src:"list",l:p.name})})});
+  S.inv.forEach(function(i){if(i.budget&&i.price>0)out.push({d:i.date||TODAY,a:i.price,src:"stock",l:i.name})});
+  S.styles.forEach(function(s){if(s.cost>0)out.push({d:s.install,a:s.cost,src:"style",l:s.name})});
+  S.exp.forEach(function(x){out.push({d:x.date,a:x.amount,src:"other",l:x.label||EXPCAT[x.cat],id:x.id})});
+  S.events.forEach(function(e){var a=Number(e.amount)||0;if(e.type==="pay"&&e.done&&a>0)out.push({d:e.date,a:a,src:"pay",l:e.title})});
+  return out;
+}
+function spendByMonth(es){var a=[0,0,0,0,0,0,0,0,0,0,0,0],pre=0;es.forEach(function(e){var d=e.d||TODAY;if(d<FIRST)pre+=e.a;else if(d<=LAST)a[parseInt(d.slice(5,7),10)-1]+=e.a});return{a:a,pre:pre}}
+
+/* ---------- graphiques (SVG, couleurs via classes et jetons du thème) ---------- */
+function niceScale(lo,hi){
+  if(hi-lo<1e-9){lo-=1;hi+=1}
+  var raw=(hi-lo)/3,mag=Math.pow(10,Math.floor(Math.log10(raw))),n=raw/mag,step=(n<=1?1:n<=2?2:n<=5?5:10)*mag;
+  var a=Math.floor(lo/step+1e-9)*step,b=Math.ceil(hi/step-1e-9)*step,t=[];
+  for(var v=a;v<=b+step/2;v+=step)t.push(Math.round(v*1000)/1000);
+  return{lo:a,hi:b,ticks:t};
+}
+function lineChart(pts,o){
+  var W=340,H=176,L=38,R=16,T=18,B=26,iw=W-L-R,ih=H-T-B,i;
+  var t0=parse(o.t0).getTime(),t1=parse(o.t1).getTime();
+  var vs=pts.map(function(p){return p.v}),all=o.goal!=null?vs.concat([o.goal]):vs;
+  var lo=Math.min.apply(null,all),hi=Math.max.apply(null,all),pad_=(hi-lo)*.12;
+  var sc=o.fixed?{lo:o.fixed[0],hi:o.fixed[1],ticks:o.ticks}:niceScale(lo-pad_,hi+pad_);
+  function X(d){return L+(parse(d).getTime()-t0)/(t1-t0)*iw}
+  function Y(v){return T+ih-(v-sc.lo)/(sc.hi-sc.lo)*ih}
+  var g="";
+  sc.ticks.forEach(function(v){var y=Y(v).toFixed(1);g+='<line class="cg-grid" x1="'+L+'" x2="'+(W-R)+'" y1="'+y+'" y2="'+y+'"/><text class="cg-axis" x="'+(L-6)+'" y="'+(Number(y)+3.5)+'" text-anchor="end">'+fN(v)+"</text>"});
+  for(i=0;i<12;i++)g+='<text class="cg-axis" x="'+X(iso(Y_,i,15)).toFixed(1)+'" y="'+(H-8)+'" text-anchor="middle">'+MONTHS[i].charAt(0)+"</text>";
+  if(o.goal!=null){var gy=Y(o.goal).toFixed(1);g+='<line class="cg-goal" x1="'+L+'" x2="'+(W-R)+'" y1="'+gy+'" y2="'+gy+'"/><text class="cg-axis" x="'+(W-R)+'" y="'+(Number(gy)-4)+'" text-anchor="end">objectif '+fN(o.goal)+"</text>"}
+  var sorted=pts.slice().sort(function(a,b){return a.t<b.t?-1:a.t>b.t?1:0});
+  if(sorted.length>1){
+    var d="",base=(T+ih).toFixed(1);
+    sorted.forEach(function(p,k){d+=(k?"L":"M")+X(p.t).toFixed(1)+","+Y(p.v).toFixed(1)});
+    g+='<path class="cg-area" d="'+d+"L"+X(sorted[sorted.length-1].t).toFixed(1)+","+base+"L"+X(sorted[0].t).toFixed(1)+","+base+'Z"/><path class="cg-line" d="'+d+'"/>';
+  }
+  sorted.forEach(function(p,k){
+    var last=k===sorted.length-1,x=X(p.t),y=Y(p.v);
+    g+='<circle class="cg-dot'+(last?" last":"")+'" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(last?5:3.5)+'"/>';
+    if(last)g+='<text class="cg-val" x="'+Math.min(x,W-R-8).toFixed(1)+'" y="'+(y-10).toFixed(1)+'">'+(o.fmt?o.fmt(p.v):fN(p.v))+"</text>";
+  });
+  var lastP=sorted[sorted.length-1];
+  var label=o.name+" : "+sorted.length+" mesure"+(sorted.length>1?"s":"")+", dernière valeur "+(o.fmt?o.fmt(lastP.v):fN(lastP.v));
+  return'<svg class="chart" viewBox="0 0 '+W+" "+H+'" role="img" aria-label="'+esc(label)+'">'+g+"</svg>";
+}
+function barChart(vals,o){
+  var W=340,H=150,L=6,R=6,T=20,B=22,iw=W-L-R,ih=H-T-B,n=12,bw=iw/n;
+  var mx=Math.max.apply(null,vals.map(function(v){return v||0}).concat([o.min||1]));
+  var s="",i,sum=0,cnt=0;
+  s+='<line class="cg-grid" x1="'+L+'" x2="'+(W-R)+'" y1="'+(T+ih)+'" y2="'+(T+ih)+'"/>';
+  for(i=0;i<n;i++){
+    var v=vals[i],x=L+i*bw+bw*.18,w=bw*.64;
+    if(v!=null){
+      var hh=v>0?Math.max(3,v/mx*ih):2,y=T+ih-hh;
+      s+='<rect class="cg-bar'+(v>0?"":" dim")+'" x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+hh.toFixed(1)+'" rx="4"/>';
+      if(v>0&&(i===o.hl||v===mx))s+='<text class="cg-val" x="'+(x+w/2).toFixed(1)+'" y="'+(y-5).toFixed(1)+'">'+o.fmt(v)+"</text>";
+      if(v>0){sum+=v;cnt++}
+    }
+    s+='<text class="cg-axis" x="'+(L+i*bw+bw/2).toFixed(1)+'" y="'+(H-7)+'" text-anchor="middle">'+MONTHS[i].charAt(0)+"</text>";
+  }
+  return'<svg class="chart" viewBox="0 0 '+W+" "+H+'" role="img" aria-label="'+esc(o.name+" : "+cnt+" mois avec des valeurs")+'">'+s+"</svg>";
+}
+var Y_=2027;
+
+/* ---------- tableau de bord ---------- */
+function banner(msg,btn,act,extra){return'<div class="banner"><p>'+msg+'</p><button class="btn primary" data-act="'+act+'"'+(extra||"")+">"+btn+"</button></div>"}
+function prevMonthKey(){if(!IN_YEAR)return"";var m=parseInt(TODAY.slice(5,7),10);return m>1?"2027-"+pad(m-1):""}
+function monthHasData(mk){return S.growth.some(function(g){return g.date.slice(0,7)===mk})||careStat(mk).done>0||S.washes.some(function(w){return w.date.slice(0,7)===mk})}
+function nudges(){
+  if(!S.rem.inApp)return"";
+  var out=[],cur=TODAY.slice(0,7),pm=prevMonthKey();
+  if(pm&&S.reportSeen!==pm&&monthHasData(pm))out.push(banner("Ton bilan de "+MONTHS[parseInt(pm.slice(5),10)-1].toLowerCase()+" est prêt.","Voir le bilan","reportOpen",' data-m="'+pm+'"'));
+  if(!S.growth.length)out.push(banner("Commence par ta mesure de départ : longueur et état de tes cheveux.","Ajouter ma mesure","newGrowth"));
+  else if(S.rem.monthly&&!S.growth.some(function(g){return g.date.slice(0,7)===cur}))out.push(banner("Ta mesure de "+MONTHS[parseInt(cur.slice(5),10)-1].toLowerCase()+" n'est pas encore faite.","Ajouter ma mesure","newGrowth"));
+  if(S.rem.monthly&&S.growth.length&&!S.photos.some(function(p){return p.month===cur}))out.push(banner("Pas encore de photos pour "+MONTHS[parseInt(cur.slice(5),10)-1].toLowerCase()+".","Ajouter une photo","newPhoto"));
+  if((S.growth.length||S.photos.length||S.events.length||S.inv.length)&&(!S.lastBackup||dayDiff(S.lastBackup,TODAY)>30))out.push(banner(S.lastBackup?"Ta dernière sauvegarde date de plus d'un mois.":"Tu n'as pas encore fait de sauvegarde.","Sauvegarder","goTab",' data-tab="carnet"'));
+  return out.slice(0,3).join("");
+}
+function todayCard(){
+  if(!S.rem.inApp)return"";
+  var t=S.events.filter(function(e){return e.date===TODAY&&!e.done&&e.type!=="note"}).sort(evSort),od=S.events.filter(isMissed).length;
+  if(!t.length&&!od)return"";
+  return'<section class="card"><h2>Aujourd\'hui</h2>'+(t.length?'<div class="rows" style="margin-top:6px">'+t.map(function(e){return row(e,{date:false})}).join("")+"</div>":'<p class="muted" style="margin:6px 0 0">Rien de prévu aujourd\'hui.</p>')+
+    (od?'<p class="count" style="margin-top:8px">'+od+" soin"+(od>1?"s":"")+' à rattraper, dans l\'onglet <button class="link" data-act="goTab" data-tab="mois">Mois</button>.</p>':"")+"</section>";
+}
+function tile(tab,label,val,sub){return'<button class="tile" data-act="goTab" data-tab="'+tab+'"><span class="tl">'+label+'</span><span class="tv">'+val+'</span><span class="ts">'+sub+"</span></button>"}
+function arrow(d,u){return d>0?'<span class="up">↑ '+d+" "+u+"</span>":d<0?'<span class="down">↓ '+Math.abs(d)+" "+u+"</span>":"stable"}
+function tiles(){
+  var le=lenEntries(),L=le.length?le[le.length-1]:null,P=le.length>1?le[le.length-2]:null,t="";
+  var ls=L?(P?dlt(L.len-P.len,"cm")+" depuis le "+dshort(P.date):"Mesure du "+dshort(L.date)):"Ajoute ta première mesure";
+  if(L&&S.goal)ls+=" · objectif "+cm(S.goal);
+  t+=tile("croissance","Longueur",L?cm(L.len):"–",esc(ls));
+  var se=scoreEntries(),sl=se.length?se[se.length-1]:null,sp=se.length>1?se[se.length-2]:null;
+  t+=tile("croissance","Santé",sl?gScore(sl)+" %":"–",sl?(sp?arrow(gScore(sl)-gScore(sp),"pts"):"Évaluation du "+dshort(sl.date)):"Évalue tes cheveux");
+  var lw=lastWash(),nw=nextWash();
+  t+=tile("wash","Dernier wash day",lw?esc(dshort(lw)):"–",lw?esc(ago(lw))+(nw?" · prochain "+esc(dshort(nw)):""):"Aucun wash day noté");
+  var cs=curStyle(),up=S.styles.filter(function(s){return !s.removal&&s.install>TODAY}).sort(function(a,b){return a.install<b.install?-1:1})[0];
+  t+=tile("styles","Coiffure",cs?esc(cs.name):"Aucune",cs?"Jour "+(dayDiff(cs.install,TODAY)+1)+" · depuis le "+esc(dshort(cs.install)):(up?"Prochaine pose le "+esc(dshort(up.install)):"Pas de coiffure en cours"));
+  return'<div class="tiles">'+t+"</div>";
+}
+function seg(v){var s="";for(var i=1;i<=5;i++)s+="<i"+(i<=v?' class="on"':"")+"></i>";return'<span class="seg" aria-hidden="true">'+s+"</span>"}
+function indicatorsCard(){
+  var rows="",any=false;
+  IND.forEach(function(i){
+    var k=lastKnown(i.k);
+    if(!k.cur){rows+='<div class="irow"><div><b>'+i.l+'</b></div><span class="muted">–</span></div>';return}
+    any=true;
+    var tr=k.prev!=null&&k.prev!==k.cur?(k.cur>k.prev?'<span class="up">↑</span>':'<span class="down">↓</span>'):"";
+    rows+='<div class="irow"><div><b>'+i.l+'</b> <span class="muted">· '+esc(i.s[k.cur-1])+'</span></div><div class="ival">'+seg(k.cur)+'<span class="nm">'+k.cur+"/5</span>"+tr+"</div></div>";
+  });
+  return'<section class="card"><div class="chead"><h2>Indicateurs de santé</h2></div>'+(any?"":'<p class="muted" style="margin:0 0 6px">Ils apparaîtront après ta première mesure.</p>')+'<div class="ilist">'+rows+"</div></section>";
+}
+function chartsCard(){
+  var le=lenEntries(),se=scoreEntries(),h="";
+  var t0=FIRST;sortedGrowth().forEach(function(g){if(g.date<t0)t0=g.date});
+  h+='<section class="card"><h2>Progression</h2><h3 class="ch3">Longueur (cm)</h3>';
+  h+=le.length?lineChart(le.map(function(g){return{t:g.date,v:g.len}}),{t0:t0,t1:LAST,goal:S.goal,name:"Longueur en centimètres"}):'<p class="muted" style="margin:6px 0 12px">Le graphique apparaît dès ta première mesure.</p>';
+  h+='<h3 class="ch3">Santé globale (%)</h3>';
+  h+=se.length?lineChart(se.map(function(g){return{t:g.date,v:gScore(g)}}),{t0:t0,t1:LAST,fixed:[0,100],ticks:[0,25,50,75,100],name:"Score de santé",fmt:function(v){return v+"%"}}):'<p class="muted" style="margin:6px 0 12px">Évalue tes cheveux dans une mesure pour voir ce graphique.</p>';
+  var cv=[],cur=IN_YEAR?TODAY.slice(0,7):"";
+  for(var i=0;i<12;i++){var mk="2027-"+pad(i+1),st=careStat(mk);cv.push(st.total&&(TODAY>=mk+"-01")?st.pct:null)}
+  h+='<h3 class="ch3">Soins faits chaque mois (%)</h3>'+barChart(cv,{name:"Soins faits par mois",fmt:function(v){return v+"%"},hl:IN_YEAR?parseInt(TODAY.slice(5,7),10)-1:-1,min:100});
+  return h+"</section>";
+}
+function tableCard(){
+  var mg=monthGrowth(),sm=spendByMonth(budgetEntries()),rows="";
+  for(var i=0;i<12;i++){
+    var mk="2027-"+pad(i+1),g=mg[mk],cs=careStat(mk),wd=washDates().filter(function(d){return d.slice(0,7)===mk}).length,future=TODAY<mk+"-01";
+    rows+="<tr><td>"+MSHORT[i]+"</td><td>"+(g&&g.len!=null?fN(g.len):"–")+"</td><td>"+(g&&gScore(g)!=null?gScore(g)+"%":"–")+"</td><td>"+(future&&!wd?"–":wd)+"</td><td>"+(cs.total&&!future?cs.pct+"%":"–")+"</td><td>"+(sm.a[i]>0?esc(moneyRaw(sm.a[i])):"–")+"</td></tr>";
+  }
+  return'<section class="card"><h2>Progrès mois par mois</h2><div class="tblwrap" tabindex="0" role="region" aria-label="Tableau des progrès par mois"><table class="tbl"><thead><tr><th>Mois</th><th>cm</th><th>Santé</th><th>Wash</th><th>Soins</th><th>Dépenses</th></tr></thead><tbody>'+rows+"</tbody></table></div></section>";
+}
+
+/* ---------- bilan mensuel automatique ---------- */
+function monthReport(mk){
+  var L=[],hl=[];
+  var le=lenEntries(),inM=le.filter(function(g){return g.date.slice(0,7)===mk}),cur=inM.length?inM[inM.length-1]:null;
+  var bf=le.filter(function(g){return g.date<mk+"-01"}),prev=bf.length?bf[bf.length-1]:null;
+  if(cur){var t=cm(cur.len);if(prev)t+=" ("+dlt(cur.len-prev.len,"cm")+" depuis le "+dfmt(prev.date)+")";L.push(["Longueur",t]);if(prev&&cur.len>prev.len)hl.push("Tes cheveux ont gagné "+fN(cur.len-prev.len)+" cm.")}
+  else L.push(["Longueur","Pas de mesure ce mois-ci."]);
+  var sg=scoreEntries(),sIn=sg.filter(function(g){return g.date.slice(0,7)===mk}),sc=sIn.length?sIn[sIn.length-1]:null;
+  var sB=sg.filter(function(g){return g.date<mk+"-01"}),sp=sB.length?sB[sB.length-1]:null;
+  if(sc){
+    var s1=gScore(sc),t2="Score global "+s1+" %";
+    if(sp){var dd=s1-gScore(sp);t2+=" ("+(dd>0?"↑ ":dd<0?"↓ ":"= ")+Math.abs(dd)+" pts)"}
+    L.push(["Santé",t2]);
+    var best=null,worst=null;
+    IND.forEach(function(i){var v=sc.h[i.k];if(v){if(!best||v>best.v)best={i:i,v:v};if(!worst||v<worst.v)worst={i:i,v:v}}});
+    if(best&&worst&&best.i!==worst.i)L.push(["Indicateurs","Point fort : "+best.i.l.toLowerCase()+" ("+best.v+"/5). À surveiller : "+worst.i.l.toLowerCase()+" ("+worst.v+"/5)."]);
+    if(worst&&worst.v<=2)hl.push("À surveiller ce mois-ci : "+worst.i.l.toLowerCase()+".");
+  }else L.push(["Santé","Pas d'évaluation ce mois-ci."]);
+  var cs=careStat(mk);
+  L.push(["Soins prévus",cs.total?cs.done+" sur "+cs.total+" faits ("+cs.pct+" %)":"Aucun soin planifié."]);
+  if(cs.total){if(cs.pct>=80)hl.push("Belle régularité ce mois-ci.");else if(cs.pct<50)hl.push("Mois plus difficile : essaie une version courte de ta routine.")}
+  var wd=washDates().filter(function(d){return d.slice(0,7)===mk}),wl=S.washes.filter(function(w){return w.date.slice(0,7)===mk}),wt=wd.length+" wash day"+(wd.length>1?"s":"");
+  if(wl.length){var tot=0,dn=0;wl.forEach(function(w){tot+=w.steps.length;w.steps.forEach(function(x){if(x.d)dn++})});if(tot)wt+=", étapes faites à "+Math.round(dn/tot*100)+" %"}
+  L.push(["Wash days",wd.length?wt:"Aucun wash day noté."]);
+  var sty=S.styles.map(function(s){return{s:s,n:styleDaysIn(s,mk)}}).filter(function(o){return o.n>0});
+  L.push(["Coiffure",sty.length?sty.map(function(o){return o.s.name+" ("+o.n+" j)"}).join(", "):"Aucune coiffure protectrice."]);
+  var ph=S.photos.filter(function(p){return p.month===mk}).length;
+  L.push(["Photos",ph?ph+" photo"+(ph>1?"s":"")+" ajoutée"+(ph>1?"s":""):"Aucune photo ce mois-ci."]);
+  var sp2=budgetEntries().filter(function(e){return(e.d||TODAY).slice(0,7)===mk}),tt=0,by={};
+  sp2.forEach(function(e){tt+=e.a;by[e.src]=(by[e.src]||0)+e.a});
+  L.push(["Dépenses",tt?moneyRaw(tt)+" ("+Object.keys(by).map(function(k){return SRC[k].toLowerCase()+" "+moneyRaw(by[k])}).join(", ")+")":"Aucune dépense notée."]);
+  return{lines:L,hl:hl};
+}
+function reportText(mk){
+  var r=monthReport(mk),t="Bilan cheveux - "+mLabel(mk)+"\n";
+  r.lines.forEach(function(l){t+="\n"+l[0]+" : "+l[1]});
+  if(r.hl.length)t+="\n\n"+r.hl.join(" ");
+  return t;
+}
+function defReportMonth(){if(IN_YEAR){var m=parseInt(TODAY.slice(5,7),10)-1;return m>0?m-1:0}return 0}
+function reportCard(){
+  var mi=ui.rm!=null?ui.rm:defReportMonth(),mk="2027-"+pad(mi+1),r=monthReport(mk);
+  var o=MONTHS.map(function(n,i){return[String(i),n+" 2027"]});
+  return'<section class="card report" id="reportCard"><h2>Bilan mensuel</h2><p class="muted" style="margin:4px 0 12px">Calculé automatiquement à partir de tes mesures, soins, wash days, photos et dépenses.</p>'+
+    '<label for="repM">Mois</label><select id="repM">'+opts(o,String(mi))+"</select><dl>"+
+    r.lines.map(function(l){return"<div><dt>"+esc(l[0])+"</dt><dd>"+esc(l[1])+"</dd></div>"}).join("")+"</dl>"+
+    (r.hl.length?'<p class="hl">'+esc(r.hl.join(" "))+"</p>":"")+
+    '<div class="actions" style="margin-top:12px"><button class="btn" data-act="repShare">Partager ce bilan</button></div></section>';
+}
+function viewTableau(){return nudges()+todayCard()+tiles()+indicatorsCard()+chartsCard()+tableCard()+reportCard()}
+
+/* ---------- onglet Croissance ---------- */
+function rateLine(g){var p=[];IND.forEach(function(i){if(g.h[i.k])p.push(i.l+" "+g.h[i.k])});return p.join(" · ")}
+function viewCroissance(){
+  var le=lenEntries(),all=sortedGrowth().slice().reverse(),h='<section class="card"><h2>Longueur des cheveux</h2>';
+  if(le.length){
+    var f=le[0],l=le[le.length-1],gain=l.len-f.len,months=(parse(l.date)-parse(f.date))/(864e5*30.44);
+    h+='<div class="sums" style="margin:10px 0 8px"><div><b>'+cm(f.len)+"</b><span>au départ</span></div><div><b>"+cm(l.len)+"</b><span>actuelle</span></div><div><b>"+dlt(gain,"cm")+"</b><span>"+(months>=1?"≈ "+fN(gain/months)+" cm / mois":"gagnés")+"</span></div></div>";
+    var t0=FIRST;sortedGrowth().forEach(function(g){if(g.date<t0)t0=g.date});
+    h+=lineChart(le.map(function(g){return{t:g.date,v:g.len}}),{t0:t0,t1:LAST,goal:S.goal,name:"Longueur en centimètres"});
+    if(S.goal&&S.goal>f.len){var pct=Math.max(0,Math.min(100,Math.round((l.len-f.len)/(S.goal-f.len)*100)));h+='<p class="count" style="margin:8px 0 4px">Objectif '+cm(S.goal)+" : "+pct+" % atteint</p><span class=\"pbar\" aria-hidden=\"true\"><i style=\"width:"+pct+'%"></i></span>'}
+  }else h+='<div class="empty" style="margin-top:12px"><p><b>Ton suivi commence ici.</b></p><p class="muted">Mesure ta longueur chaque mois et note l\'état de tes cheveux : casse, chute, hydratation, cuir chevelu et pointes.</p><button class="btn primary" data-act="newGrowth">Ajouter ma première mesure</button></div>';
+  h+='<div style="margin-top:14px"><label for="goal">Objectif de longueur fin 2027 (cm, facultatif)</label><input type="text" id="goal" inputmode="decimal" value="'+(S.goal?esc(String(S.goal).replace(".",",")):"")+'" placeholder="Ex. 40"></div></section>';
+  if(all.length){
+    h+='<section class="card"><div class="chead"><h2>Mes mesures</h2></div><div class="rows">'+all.map(function(g){
+      var sc=gScore(g);
+      return'<div class="row"><button class="rowmain" data-act="editGrowth" data-id="'+g.id+'"><span class="rt"><span class="tt">'+(g.len!=null?cm(g.len):"Évaluation seule")+"</span>"+(sc!=null?'<span class="pill">'+sc+" %</span>":"")+'</span><span class="rs" style="padding-left:0">'+esc(dfmt(g.date))+(rateLine(g)?" · "+esc(rateLine(g)):"")+"</span></button></div>";
+    }).join("")+"</div></section>";
+  }
+  return h;
+}
+
+/* ---------- onglet Photos ---------- */
+function photoMonths(){var set={},base=["2026-12"],m;for(m=1;m<=12;m++)base.push("2027-"+pad(m));base.forEach(function(k){set[k]=1});S.photos.forEach(function(p){set[p.month]=1});return Object.keys(set).sort()}
+function photoFor(mo,an){return S.photos.find(function(p){return p.month===mo&&p.angle===an})}
+function angLabel(a){return(ANGLES.find(function(x){return x[0]===a})||[a,a])[1]}
+function viewPhotos(){
+  var ms=photoMonths();
+  if(!ui.pm||ms.indexOf(ui.pm)<0){var c=TODAY.slice(0,7);ui.pm=ms.indexOf(c)>-1?c:"2027-01"}
+  var pm=ui.pm,h='<section class="card"><h2>Photos du mois</h2>';
+  if(!idbOK)h+='<p class="count" style="color:var(--warn);font-weight:800">Ton navigateur bloque le stockage des photos (navigation privée ?). Ouvre l\'app depuis l\'écran d\'accueil.</p>';
+  h+='<div class="mchips" style="margin:12px 0" role="group" aria-label="Choisir le mois">'+ms.map(function(k){var has=S.photos.some(function(p){return p.month===k});return'<button class="mchip'+(has?" has":"")+'" data-act="pmonth" data-m="'+k+'" aria-pressed="'+(k===pm)+'">'+esc(mShort(k))+"</button>"}).join("")+"</div>";
+  h+='<div class="phgrid">'+ANGLES.map(function(a){
+    var p=photoFor(pm,a[0]);
+    return p?'<button class="ph" data-act="photoOpen" data-id="'+p.id+'"><img data-pid="'+p.id+'" alt="'+esc(a[1]+", "+mLabel(pm))+'"><span class="cap">'+esc(a[1])+"</span></button>"
+      :'<button class="ph empty" data-act="newPhoto" data-month="'+pm+'" data-angle="'+a[0]+'" aria-label="Ajouter une photo : '+esc(a[1])+'"><span class="plus" aria-hidden="true">+</span><span>'+esc(a[1])+"</span></button>";
+  }).join("")+"</div></section>";
+  // comparaison
+  var ca=ui.cmpAngle||"front",ofA=S.photos.filter(function(p){return p.angle===ca}).map(function(p){return p.month}).sort();
+  h+='<section class="card"><h2>Comparer deux mois</h2><div class="mchips" style="margin:12px 0" role="group" aria-label="Angle">'+ANGLES.map(function(a){return'<button class="mchip" data-act="cmpAngle" data-angle="'+a[0]+'" aria-pressed="'+(a[0]===ca)+'">'+esc(a[1])+"</button>"}).join("")+"</div>";
+  if(!ofA.length)h+='<p class="muted" style="margin:0">Ajoute des photos « '+esc(angLabel(ca).toLowerCase())+' » de plusieurs mois pour les comparer côte à côte.</p>';
+  else{
+    var a=(ui.cmpA&&ofA.indexOf(ui.cmpA)>-1)?ui.cmpA:ofA[0],b=(ui.cmpB&&ofA.indexOf(ui.cmpB)>-1)?ui.cmpB:ofA[ofA.length-1],mg=monthGrowth();
+    var mo=ofA.map(function(k){return[k,mLabel(k)]});
+    function fig(k){var p=photoFor(k,ca),g=mg[k];return'<figure><button class="ph" data-act="photoOpen" data-id="'+p.id+'"><img data-pid="'+p.id+'" alt="'+esc(angLabel(ca)+", "+mLabel(k))+'"></button><figcaption><b>'+esc(mLabel(k))+"</b>"+(g&&g.len!=null?cm(g.len):"Longueur non mesurée")+"</figcaption></figure>"}
+    h+='<div class="cmp">'+fig(a)+fig(b)+"</div>";
+    var ga=mg[a],gb=mg[b];
+    if(ga&&gb&&ga.len!=null&&gb.len!=null&&a!==b)h+='<p class="count" style="margin-top:10px">Entre les deux : '+dlt(gb.len-ga.len,"cm")+".</p>";
+    h+='<div class="two" style="margin-top:12px"><div><label for="cmpA">Premier mois</label><select id="cmpA">'+opts(mo,a)+'</select></div><div><label for="cmpB">Second mois</label><select id="cmpB">'+opts(mo,b)+"</select></div></div>";
+  }
+  return h+"</section>";
+}
+
+/* ---------- onglet Wash day ---------- */
+function viewWash(){
+  var ws=S.washes.slice().sort(byDateDesc),wd=washDates(),lw=lastWash(),gaps=[],i;
+  for(i=1;i<wd.length;i++)gaps.push(dayDiff(wd[i-1],wd[i]));
+  var avg=gaps.length?Math.round(gaps.reduce(function(a,b){return a+b},0)/gaps.length):null;
+  var h='<section class="card"><h2>Wash day</h2><div class="sums" style="margin:10px 0"><div><b>'+wd.length+"</b><span>wash days notés</span></div><div><b>"+(lw?esc(dshort(lw)):"–")+"</b><span>"+(lw?esc(ago(lw)):"dernier")+"</span></div><div><b>"+(avg?avg+" j":"–")+"</b><span>écart moyen</span></div></div>"+
+    '<button class="btn primary" data-act="newWash">Commencer un wash day</button></section>';
+  h+='<section class="card"><div class="chead"><h3>Ma checklist</h3><button class="btn" data-act="washTpl">Personnaliser</button></div><ol class="chk-list">'+S.washTpl.map(function(t){return"<li>"+esc(t.l)+"</li>"}).join("")+"</ol></section>";
+  if(ws.length)h+='<section class="card"><h3>Historique</h3><div class="rows" style="margin-top:6px">'+ws.map(function(w){
+    var d=w.steps.filter(function(x){return x.d}).length;
+    return'<div class="row"><button class="rowmain" data-act="editWash" data-id="'+w.id+'"><span class="rt"><span class="tt">'+esc(cap(fLong.format(parse(w.date))))+'</span></span><span class="rs" style="padding-left:0">'+d+" / "+w.steps.length+" étapes"+(w.min?" · "+w.min+" min":"")+(w.rate?" · résultat "+w.rate+"/5":"")+(w.note?" · "+esc(w.note.slice(0,60)):"")+"</span></button></div>";
+  }).join("")+"</div></section>";
+  return h;
+}
+
+/* ---------- onglet Styles ---------- */
+function styleRow(s){
+  var n=styleDays(s);
+  return'<div class="row"><button class="rowmain" data-act="editStyle" data-id="'+s.id+'"><span class="rt"><span class="tt">'+esc(s.name)+"</span>"+(s.after?'<span class="pill">état '+s.after+"/5</span>":"")+'</span><span class="rs" style="padding-left:0">'+esc(dfmt(s.install))+(s.removal?" → "+esc(dfmt(s.removal)):" → en cours")+(n!=null?" · "+durText(n):"")+(s.cost?" · "+money(s.cost):"")+"</span></button></div>";
+}
+function viewStyles(){
+  var cs=curStyle(),h="",up=S.styles.filter(function(s){return !s.removal&&s.install>TODAY}).sort(function(a,b){return a.install<b.install?-1:1});
+  h+='<section class="card"><h2>Coiffure actuelle</h2>';
+  if(cs){
+    var n=styleDays(cs);
+    h+='<p class="tv" style="margin:8px 0 2px">'+esc(cs.name)+'</p><p class="muted" style="margin:0">Posée le '+esc(dfmt(cs.install))+" · "+durText(n)+(cs.planned?" · dépose prévue le "+esc(dfmt(cs.planned)):"")+"</p>";
+    if(cs.planned&&cs.planned<TODAY)h+='<p class="count" style="color:var(--warn);font-weight:800;margin-top:6px">La date de dépose prévue est dépassée.</p>';
+    if(cs.noteIn)h+='<p class="count" style="margin-top:8px">À la pose : '+esc(cs.noteIn)+"</p>";
+    h+='<div class="actions" style="margin-top:12px"><button class="btn primary" data-act="endStyle" data-id="'+cs.id+'">Je la retire</button><button class="btn" data-act="editStyle" data-id="'+cs.id+'">Modifier</button></div>';
+  }else h+='<p class="muted" style="margin:6px 0 12px">Aucune coiffure protectrice en cours.</p><button class="btn primary" data-act="newStyle">Ajouter une coiffure</button>';
+  h+="</section>";
+  if(up.length)h+='<section class="card"><h3>À venir</h3><div class="rows" style="margin-top:6px">'+up.map(styleRow).join("")+"</div></section>";
+  var past=S.styles.filter(function(s){return s!==cs&&up.indexOf(s)<0}).sort(function(a,b){return a.install<b.install?1:-1});
+  if(past.length){
+    var days=0;past.forEach(function(s){var d=styleDays(s);if(d)days+=d});if(cs)days+=styleDays(cs)||0;
+    h+='<section class="card"><div class="chead"><h3>Historique</h3><span class="muted" style="font-size:13px">'+S.styles.length+" coiffure"+(S.styles.length>1?"s":"")+" · "+days+" jours au total</span></div><div class=\"rows\">"+past.map(styleRow).join("")+"</div></section>";
+  }
+  return h;
+}
+
+/* ---------- onglet Stock ---------- */
+function invCatLabel(k){return(INVCAT.find(function(c){return c[0]===k})||[k,k])[1]}
+function viewStock(){
+  var items=S.inv.slice().sort(function(a,b){return(a.date||"")<(b.date||"")?1:-1}),f=ui.invCat||"all";
+  var tot=0,rep=0,done=0;S.inv.forEach(function(i){tot+=i.price;if(i.rep==="yes")rep++;if(i.status==="done")done++});
+  var h='<section class="card"><h2>Mon stock de produits</h2><div class="sums" style="margin:10px 0"><div><b>'+S.inv.length+"</b><span>produits</span></div><div><b>"+money(tot)+"</b><span>valeur</span></div><div><b>"+rep+"</b><span>à racheter</span></div></div>";
+  var cats=INVCAT.filter(function(c){return S.inv.some(function(i){return i.cat===c[0]})});
+  if(S.inv.length)h+='<div class="mchips" role="group" aria-label="Filtrer par catégorie"><button class="mchip" data-act="invCat" data-cat="all" aria-pressed="'+(f==="all")+'">Tous</button>'+cats.map(function(c){return'<button class="mchip" data-act="invCat" data-cat="'+c[0]+'" aria-pressed="'+(f===c[0])+'">'+esc(c[1])+"</button>"}).join("")+"</div>";
+  h+='<button class="btn primary" data-act="newInv">Ajouter un produit</button></section>';
+  var shown=items.filter(function(i){return f==="all"||i.cat===f});
+  if(!S.inv.length)h+='<div class="empty"><p><b>Ton stock est vide.</b></p><p class="muted">Enregistre tes produits avec leur catégorie, leur prix, leur date d\'achat, ton avis et si tu les rachèterais.</p></div>';
+  else h+='<section class="card"><div class="rows">'+shown.map(function(i){
+    var sub=[esc(i.brand),esc(invCatLabel(i.cat)),i.price?money(i.price):"",esc(dfmt(i.date)),esc(STATUS[i.status])].filter(Boolean).join(" · ");
+    return'<div class="row"><button class="rowmain" data-act="editInv" data-id="'+i.id+'"><span class="rt"><span class="tt">'+esc(i.name)+"</span>"+(i.perf?'<span class="pill">★ '+i.perf+"/5</span>":"")+(i.rep?'<span class="pill'+(i.rep==="yes"?" ok":"")+'">'+REP[i.rep]+"</span>":"")+'</span><span class="rs" style="padding-left:0">'+sub+"</span></button></div>";
+  }).join("")+"</div></section>";
+  return h;
+}
+
+/* ---------- onglet Budget (extensions) ---------- */
+function budgetOverview(){
+  var es=budgetEntries(),sm=spendByMonth(es),tot=0,by={},rem=0;
+  es.forEach(function(e){tot+=e.a;by[e.src]=(by[e.src]||0)+e.a});
+  S.products.forEach(function(p){rem+=Math.max(0,p.qty-p.buys.length)*p.price});
+  var cm_=IN_YEAR?parseInt(TODAY.slice(5,7),10)-1:-1;
+  var h='<section class="card"><h2>Dépenses cheveux</h2><div class="sums" style="margin:10px 0"><div><b>'+money(tot)+"</b><span>dépensé au total</span></div><div><b>"+money(cm_>=0?sm.a[cm_]:0)+"</b><span>ce mois-ci</span></div><div><b>"+money(rem)+"</b><span>encore à acheter</span></div></div>";
+  h+=barChart(sm.a,{name:"Dépenses par mois en 2027",fmt:function(v){return fN(v,0)},hl:cm_});
+  if(sm.pre>0)h+='<p class="count">Avant 2027 : '+money(sm.pre)+".</p>";
+  var keys=Object.keys(by).sort(function(a,b){return by[b]-by[a]});
+  if(keys.length)h+='<div class="rows" style="margin-top:10px">'+keys.map(function(k){var p=Math.round(by[k]/tot*100);return'<div class="row" style="flex-direction:column;align-items:stretch;gap:4px"><div style="display:flex;justify-content:space-between;gap:8px"><span class="tt" style="font-weight:700">'+esc(SRC[k])+"</span><span>"+money(by[k])+' <span class="muted">· '+p+' %</span></span></div><span class="pbar" aria-hidden="true"><i style="width:'+p+'%"></i></span></div>'}).join("")+"</div>";
+  else h+='<p class="muted" style="margin:10px 0 0">Tes achats apparaîtront ici : liste de produits, stock, coiffures, autres dépenses et paiements faits.</p>';
+  return h+"</section>";
+}
+function expensesCard(){
+  var ex=S.exp.slice().sort(byDateDesc);
+  return'<section class="card"><div class="chead"><h2>Autres dépenses</h2><button class="btn" data-act="newExp">Ajouter</button></div><p class="count" style="margin:0 0 6px">Salon, tresses, outils. Les prix du Stock et des Coiffures comptent déjà dans le total.</p>'+
+    (ex.length?'<div class="rows">'+ex.map(function(x){return'<div class="row"><button class="rowmain" data-act="editExp" data-id="'+x.id+'"><span class="rt"><span class="tt">'+esc(x.label||EXPCAT[x.cat])+'</span></span><span class="rs" style="padding-left:0">'+esc(dfmt(x.date))+" · "+esc(EXPCAT[x.cat])+" · "+money(x.amount)+"</span></button></div>"}).join("")+"</div>":'<p class="muted" style="margin:6px 0 0">Aucune autre dépense.</p>')+"</section>";
+}
+function viewBudget(){return budgetOverview()+viewPaiements()+expensesCard()}
+
+/* ---------- rappels (dans l'onglet Routine) ---------- */
+function reminderCard(){
+  var r=S.rem,n=icsEvents().length;
+  function sw(id,label,on){return'<div class="swrow"><span>'+label+'</span><label class="sw"><input type="checkbox" id="'+id+'"'+(on?" checked":"")+' aria-label="'+esc(label)+'"><span class="knob"></span></label></div>'}
+  return'<section class="card"><h2>Rappels</h2><p class="muted" style="margin:6px 0 12px">Un rappel dans l\'app s\'affiche sur le Tableau. Pour une vraie notification sur ton iPhone, ajoute tes soins à l\'agenda : chaque soin devient un événement avec alarme.</p>'+
+    sw("remIn","Rappels dans l'app (tableau de bord)",r.inApp)+sw("remMonthly","Mesure et photos le 1er de chaque mois",r.monthly)+
+    '<p class="lbl" style="margin-top:12px">Soins à mettre dans l\'agenda</p>'+
+    sw("remT_hydrate","Hydratation",r.types.hydrate)+sw("remT_wash","Wash day",r.types.wash)+sw("remT_braids","Tresses",r.types.braids)+sw("remT_pay","Paiements",r.types.pay)+
+    '<div style="margin-top:12px"><label for="remTime">Heure de l\'alarme</label><input type="time" id="remTime" value="'+esc(r.time)+'"></div>'+
+    '<div class="actions" style="margin-top:14px"><button class="btn primary" data-act="icsShare">Ajouter à l\'agenda ('+n+" événements)</button></div>"+
+    '<p class="count" style="margin-top:8px">Le fichier s\'ouvre avec ton app Agenda. À refaire si tu changes ta routine : les événements déjà ajoutés sont mis à jour, pas dupliqués.</p></section>';
+}
+
+/* ===================== v3 : photos (IndexedDB), formulaires, actions, sauvegarde ===================== */
+var DMIN="2026-01-01",DMAX="2027-12-31";
+var SHEETS={},purl={},idbOK=true,idbP=null,pendingImport=null,readyFile=null,impArm=null;
+var COLL={growth:"growth",wash:"washes",style:"styles",inv:"inv",exp:"exp"};
+
+/* ---------- stockage des photos ---------- */
+function idbOpen(){
+  if(idbP)return idbP;
+  idbP=new Promise(function(res,rej){
+    try{
+      var r=indexedDB.open("carnet-cheveux-photos",1);
+      r.onupgradeneeded=function(){r.result.createObjectStore("photos")};
+      r.onsuccess=function(){res(r.result)};
+      r.onerror=function(){rej(r.error)};
+      r.onblocked=function(){rej(new Error("blocked"))};
+    }catch(e){rej(e)}
+  });
+  idbP.catch(function(){idbOK=false;if(ui.tab==="photos")render()});
+  return idbP;
+}
+function idbTx(mode,fn){
+  return idbOpen().then(function(db){return new Promise(function(res,rej){
+    var tx=db.transaction("photos",mode),rq=fn(tx.objectStore("photos"));
+    tx.oncomplete=function(){res(rq&&rq.result)};
+    tx.onerror=function(){rej(tx.error)};
+    tx.onabort=function(){rej(tx.error||new Error("abort"))};
+  })});
+}
+function photoPut(id,blob){return idbTx("readwrite",function(s){return s.put(blob,id)})}
+function photoGet(id){return idbTx("readonly",function(s){return s.get(id)})}
+function photoKeys(){return idbTx("readonly",function(s){return s.getAllKeys()})}
+function dropURL(id){if(purl[id]){try{URL.revokeObjectURL(purl[id])}catch(e){}delete purl[id]}}
+function photoDelBlob(id){dropURL(id);return idbTx("readwrite",function(s){return s.delete(id)}).catch(function(){})}
+function photoURL(id){
+  if(purl[id])return Promise.resolve(purl[id]);
+  return photoGet(id).then(function(b){if(!b)return null;purl[id]=URL.createObjectURL(b);return purl[id]});
+}
+function hydratePhotos(root){
+  (root||document).querySelectorAll("img[data-pid]").forEach(function(im){
+    if(im.getAttribute("src"))return;
+    photoURL(im.dataset.pid).then(function(u){if(u&&im.isConnected)im.src=u}).catch(function(){});
+  });
+}
+function afterRender(){hydratePhotos(document)}
+function compressImage(file,max,q){
+  return new Promise(function(res,rej){
+    var url=URL.createObjectURL(file),im=new Image();
+    im.onload=function(){
+      var w=im.naturalWidth,h=im.naturalHeight,sc=Math.min(1,max/Math.max(w,h)),cw=Math.max(1,Math.round(w*sc)),ch=Math.max(1,Math.round(h*sc)),c=document.createElement("canvas");
+      c.width=cw;c.height=ch;c.getContext("2d").drawImage(im,0,0,cw,ch);URL.revokeObjectURL(url);
+      c.toBlob(function(b){b?res({blob:b,w:cw,h:ch}):rej(new Error("toBlob"))},"image/jpeg",q);
+    };
+    im.onerror=function(){URL.revokeObjectURL(url);rej(new Error("image"))};
+    im.src=url;
+  });
+}
+
+/* ---------- aides de formulaire ---------- */
+function findIn(list,id){return list.find(function(x){return x.id===id})}
+function openX(kind,editId,extra){
+  lastFocus=document.activeElement;
+  sheetState=Object.assign({kind:kind,editId:editId||null},extra||{});
+  $("sheet").hidden=false;document.body.style.overflow="hidden";
+  renderSheet();$("panel").focus();
+}
+function fld(label,id,inner){return'<div><label for="'+id+'">'+label+"</label>"+inner+"</div>"}
+function rateGroup(name,val,labels,title){
+  var chips=[1,2,3,4,5].map(function(i){return'<label class="rc"><input type="radio" name="'+name+'" value="'+i+'"'+(val===i?" checked":"")+"><span>"+i+"</span></label>"}).join("");
+  return'<div class="rrow"><div class="rhd"><span class="lbl2" id="lb_'+name+'">'+title+'</span><button type="button" class="link" data-act="clearRate" data-name="'+name+'">Effacer</button></div><div class="rate" role="radiogroup" aria-labelledby="lb_'+name+'" data-labels="'+esc((labels||[]).join("|"))+'">'+chips+'</div><p class="count rcap" id="cap_'+name+'">'+(val&&labels?esc(labels[val-1]):"")+"</p></div>";
+}
+function formButtons(kind,id){
+  return'<div class="actions"><button class="btn primary" type="submit">'+(id?"Enregistrer":"Ajouter")+"</button>"+(id?'<button class="btn danger" type="button" data-act="delX" data-kind="'+kind+'" data-id="'+id+'">Supprimer</button>':"")+'<button class="btn" type="button" data-act="close">Fermer</button></div>';
+}
+function dateInput(id,name,val){return'<input type="date" id="'+id+'" name="'+name+'" value="'+esc(val||"")+'" min="'+DMIN+'" max="'+DMAX+'">'}
+function ta(id,name,val,ph){return'<textarea id="'+id+'" name="'+name+'" rows="2" style="min-height:64px"'+(ph?' placeholder="'+esc(ph)+'"':"")+">"+esc(val||"")+"</textarea>"}
+
+/* ---------- mesure de croissance ---------- */
+SHEETS.growth={
+  title:function(ss){return ss.editId?"Modifier la mesure":"Mesure du mois"},
+  form:function(ss){
+    var g=ss.editId?findIn(S.growth,ss.editId):null,h=g?g.h:{};
+    return'<form data-sheet="growth" novalidate><div class="two">'+
+      fld("Date","gDate",dateInput("gDate","date",g?g.date:TODAY))+
+      fld("Longueur (cm)","gLen",'<input type="text" id="gLen" name="len" inputmode="decimal" value="'+(g&&g.len!=null?esc(String(g.len).replace(".",",")):"")+'" placeholder="Ex. 32,5">')+"</div>"+
+      '<p class="count">Mesure toujours au même endroit, cheveux étirés. Pour les indicateurs, note de 1 (à améliorer) à 5 (excellent).</p>'+
+      IND.map(function(i){return rateGroup("r_"+i.k,h[i.k]||null,i.s,i.l)}).join("")+
+      fld("Note (facultatif)","gNote",ta("gNote","note",g?g.note:""))+
+      '<p id="formErr" role="alert"></p>'+formButtons("growth",ss.editId)+"</form>";
+  },
+  submit:function(form,ss){
+    var fd=new FormData(form),err=$("formErr"),date=dOk(fd.get("date")),ls=String(fd.get("len")||"").trim(),len=ls===""?null:numOf(ls);
+    if(!date){err.textContent="Choisis une date.";return}
+    if(ls!==""&&(len==null||len<=0||len>=400)){err.textContent="La longueur doit être un nombre en centimètres, par exemple 32,5.";return}
+    var h={};IND.forEach(function(i){var v=r15(fd.get("r_"+i.k));if(v)h[i.k]=v});
+    if(len==null&&!Object.keys(h).length){err.textContent="Indique une longueur ou au moins un indicateur.";return}
+    var note=String(fd.get("note")||"").trim().slice(0,1000);
+    if(ss.editId){var g=findIn(S.growth,ss.editId);if(!g)return;g.date=date;g.len=len;g.h=h;g.note=note}
+    else S.growth.push({id:uid(),date:date,len:len,h:h,note:note});
+    touch();render();closeSheet();toast(ss.editId?"Mesure modifiée":"Mesure enregistrée");
+  }
+};
+
+/* ---------- wash day ---------- */
+function newWash(){openX("wash",null,{date:TODAY,steps:S.washTpl.map(function(t){return{l:t.l,d:false}})})}
+SHEETS.wash={
+  title:function(ss){return ss.editId?"Modifier le wash day":"Wash day"},
+  form:function(ss){
+    var w=ss.editId?findIn(S.washes,ss.editId):null;
+    return'<form data-sheet="wash" novalidate>'+fld("Date","wDate",dateInput("wDate","date",w?w.date:ss.date))+
+      '<fieldset><legend>Étapes faites</legend><div class="stack" style="gap:10px">'+ss.steps.map(function(s,i){return'<label class="chkline"><input type="checkbox" name="s'+i+'"'+(s.d?" checked":"")+"> "+esc(s.l)+"</label>"}).join("")+'</div><button type="button" class="link" data-act="checkAll" style="margin-top:6px">Tout cocher</button></fieldset>'+
+      fld("Durée en minutes (facultatif)","wMin",'<input type="text" id="wMin" name="min" inputmode="numeric" value="'+(w&&w.min?w.min:"")+'" placeholder="Ex. 120">')+
+      rateGroup("rate",w?w.rate:null,["À refaire","Moyen","Correct","Bien","Parfait"],"Résultat")+
+      fld("Note (facultatif)","wNote",ta("wNote","note",w?w.note:"","Produits utilisés, ressenti…"))+
+      '<p id="formErr" role="alert"></p>'+formButtons("wash",ss.editId)+"</form>";
+  },
+  submit:function(form,ss){
+    var fd=new FormData(form),err=$("formErr"),date=dOk(fd.get("date"));
+    if(!date){err.textContent="Choisis une date.";return}
+    var ms=String(fd.get("min")||"").trim(),mn=ms===""?null:Math.round(numOf(ms));
+    if(ms!==""&&!(mn>0&&mn<1000)){err.textContent="La durée doit être un nombre de minutes.";return}
+    var steps=ss.steps.map(function(s,i){return{l:s.l,d:!!fd.get("s"+i)}}),rate=r15(fd.get("rate")),note=String(fd.get("note")||"").trim().slice(0,1000);
+    if(ss.editId){var w=findIn(S.washes,ss.editId);if(!w)return;w.date=date;w.steps=steps;w.min=mn;w.rate=rate;w.note=note}
+    else{
+      S.washes.push({id:uid(),date:date,steps:steps,min:mn,rate:rate,note:note});
+      S.events.forEach(function(e){if(e.type==="wash"&&!e.done&&e.date===date)e.done=true});
+    }
+    touch();render();closeSheet();toast(ss.editId?"Wash day modifié":"Wash day enregistré");
+  }
+};
+function syncTpl(){var ss=sheetState;if(!ss||ss.kind!=="washtpl")return;$("sheetForm").querySelectorAll('input[name^="t_"]').forEach(function(inp,i){if(ss.tpl[i])ss.tpl[i].l=inp.value})}
+SHEETS.washtpl={
+  title:function(){return"Ma checklist de wash day"},
+  form:function(ss){
+    var n=ss.tpl.length;
+    return'<form data-sheet="washtpl" novalidate><p class="count">Adapte les étapes à ta routine. Les wash days déjà notés gardent leurs étapes.</p><div class="stack" style="gap:8px">'+
+      ss.tpl.map(function(t,i){return'<div class="trow"><input type="text" name="t_'+i+'" value="'+esc(t.l)+'" maxlength="60" aria-label="Étape '+(i+1)+'"><button type="button" class="ibtn" data-act="tplUp" data-i="'+i+'" aria-label="Monter"'+(i?"":" disabled")+'>↑</button><button type="button" class="ibtn" data-act="tplDown" data-i="'+i+'" aria-label="Descendre"'+(i<n-1?"":" disabled")+'>↓</button><button type="button" class="ibtn" data-act="tplDel" data-i="'+i+'" aria-label="Supprimer l\'étape">×</button></div>'}).join("")+
+      '</div><div class="actions"><button type="button" class="btn" data-act="tplAdd">Ajouter une étape</button><button type="button" class="btn" data-act="tplReset">Remettre par défaut</button></div><p id="formErr" role="alert"></p><div class="actions"><button class="btn primary" type="submit">Enregistrer</button><button class="btn" type="button" data-act="close">Fermer</button></div></form>';
+  },
+  submit:function(form,ss){
+    syncTpl();
+    var tpl=ss.tpl.filter(function(t){return t.l.trim()});
+    if(!tpl.length){$("formErr").textContent="Garde au moins une étape.";return}
+    S.washTpl=tpl.map(function(t){return{id:t.id,l:t.l.trim().slice(0,60)}});
+    touch();render();closeSheet();toast("Checklist enregistrée");
+  }
+};
+
+/* ---------- coiffures protectrices ---------- */
+SHEETS.style={
+  title:function(ss){return ss.editId?"Modifier la coiffure":"Nouvelle coiffure"},
+  form:function(ss){
+    var s=ss.editId?findIn(S.styles,ss.editId):null,rem=s?s.removal:"";
+    if(ss.endNow&&!rem&&s&&TODAY>=s.install)rem=TODAY;
+    return'<form data-sheet="style" novalidate>'+
+      (s?"":'<fieldset><legend>Idées</legend><div class="sugg">'+STYLE_IDEAS.map(function(n){return'<button type="button" class="mchip" data-act="sugStyle" data-name="'+esc(n)+'">'+esc(n)+"</button>"}).join("")+"</div></fieldset>")+
+      fld("Coiffure","stName",'<input type="text" id="stName" name="name" value="'+esc(s?s.name:"")+'" maxlength="60" placeholder="Ex. Box braids" autocomplete="off">')+
+      '<div class="two">'+fld("Date de pose","stIn",dateInput("stIn","install",s?s.install:TODAY))+fld("Dépose prévue","stPlan",dateInput("stPlan","planned",s?s.planned:""))+"</div>"+
+      '<div class="two">'+fld("Date de dépose","stOut",dateInput("stOut","removal",rem))+fld("Prix ("+esc(S.currency)+")","stCost",'<input type="text" id="stCost" name="cost" inputmode="decimal" value="'+(s&&s.cost?esc(String(s.cost).replace(".",",")):"")+'" placeholder="0">')+"</div>"+
+      fld("État des cheveux à la pose","stNoteIn",ta("stNoteIn","noteIn",s?s.noteIn:"","Hydratation, pointes, cuir chevelu…"))+
+      fld("Observations et état à la dépose","stNoteOut",ta("stNoteOut","noteOut",s?s.noteOut:"","Casse, chute, tension, croissance…"))+
+      rateGroup("after",s?s.after:null,["Très abîmés","Abîmés","Moyens","Bons","Très sains"],"État des cheveux après la dépose")+
+      '<p id="formErr" role="alert"></p>'+formButtons("style",ss.editId)+"</form>";
+  },
+  submit:function(form,ss){
+    var fd=new FormData(form),err=$("formErr"),name=String(fd.get("name")||"").trim(),inst=dOk(fd.get("install")),pl=dOk(fd.get("planned")),rm=dOk(fd.get("removal"));
+    var cs=String(fd.get("cost")||"").trim(),cost=cs===""?0:numOf(cs);
+    if(!name){err.textContent="Écris le nom de la coiffure.";return}
+    if(!inst){err.textContent="Choisis la date de pose.";return}
+    if(rm&&rm<inst){err.textContent="La dépose doit être après la pose.";return}
+    if(pl&&pl<inst){err.textContent="La dépose prévue doit être après la pose.";return}
+    if(cost==null||cost<0){err.textContent="Le prix doit être un nombre.";return}
+    var o={name:name.slice(0,60),install:inst,planned:pl,removal:rm,noteIn:String(fd.get("noteIn")||"").trim().slice(0,1000),noteOut:String(fd.get("noteOut")||"").trim().slice(0,1000),after:r15(fd.get("after")),cost:cost};
+    if(ss.editId){var s=findIn(S.styles,ss.editId);if(!s)return;Object.assign(s,o)}
+    else{
+      o.id=uid();S.styles.push(o);
+      S.events.forEach(function(e){if(e.type==="braids"&&!e.done&&e.date===inst)e.done=true});
+    }
+    touch();render();closeSheet();toast(ss.editId?"Coiffure modifiée":"Coiffure ajoutée");
+  }
+};
+
+/* ---------- stock de produits ---------- */
+SHEETS.inv={
+  title:function(ss){return ss.editId?"Modifier le produit":"Nouveau produit"},
+  form:function(ss){
+    var i=ss.editId?findIn(S.inv,ss.editId):null;
+    return'<form data-sheet="inv" novalidate>'+
+      fld("Nom du produit","iName",'<input type="text" id="iName" name="name" value="'+esc(i?i.name:"")+'" maxlength="80" placeholder="Ex. Leave-in hydratant" autocomplete="off">')+
+      '<div class="two">'+fld("Marque","iBrand",'<input type="text" id="iBrand" name="brand" value="'+esc(i?i.brand:"")+'" maxlength="60" autocomplete="off">')+fld("Catégorie","iCat",'<select id="iCat" name="cat">'+opts(INVCAT,i?i.cat:"leave")+"</select>")+"</div>"+
+      '<div class="two">'+fld("Date d'achat","iDate",dateInput("iDate","date",i?i.date:TODAY))+fld("Prix ("+esc(S.currency)+")","iPrice",'<input type="text" id="iPrice" name="price" inputmode="decimal" value="'+(i&&i.price?esc(String(i.price).replace(".",",")):"")+'" placeholder="0">')+"</div>"+
+      '<div class="two">'+fld("État","iStatus",'<select id="iStatus" name="status">'+opts([["use",STATUS.use],["new",STATUS.new],["done",STATUS.done]],i?i.status:"use")+"</select>")+fld("Le rachèterais-tu ?","iRep",'<select id="iRep" name="rep">'+opts([["","Pas encore décidé"],["yes",REP.yes],["maybe",REP.maybe],["no",REP.no]],i?i.rep:"")+"</select>")+"</div>"+
+      rateGroup("perf",i?i.perf:null,["Décevant","Moyen","Correct","Bien","Excellent"],"Performance")+
+      fld("Note (facultatif)","iNote",ta("iNote","note",i?i.note:"","Résultat sur tes cheveux, odeur, texture…"))+
+      '<label class="chkline"><input type="checkbox" name="budget"'+((!i||i.budget)?" checked":"")+"> Compter ce prix dans mon budget</label>"+
+      '<p class="count">Décoche si tu as déjà noté cet achat avec le + de ta liste de produits.</p>'+
+      '<p id="formErr" role="alert"></p>'+formButtons("inv",ss.editId)+"</form>";
+  },
+  submit:function(form,ss){
+    var fd=new FormData(form),err=$("formErr"),name=String(fd.get("name")||"").trim(),ps=String(fd.get("price")||"").trim(),price=ps===""?0:numOf(ps);
+    if(!name){err.textContent="Écris le nom du produit.";return}
+    if(price==null||price<0){err.textContent="Le prix doit être un nombre, par exemple 12 ou 12,50.";return}
+    var o={name:name.slice(0,80),brand:String(fd.get("brand")||"").trim().slice(0,60),cat:oneOf(fd.get("cat"),INVK,"other"),date:dOk(fd.get("date")),price:price,status:oneOf(fd.get("status"),["use","new","done"],"use"),
+      perf:r15(fd.get("perf")),rep:oneOf(fd.get("rep"),["yes","maybe","no"],""),note:String(fd.get("note")||"").trim().slice(0,1000),budget:!!fd.get("budget")};
+    if(ss.editId){var i=findIn(S.inv,ss.editId);if(!i)return;Object.assign(i,o)}
+    else{o.id=uid();S.inv.push(o)}
+    touch();render();closeSheet();toast(ss.editId?"Produit modifié":"Produit ajouté au stock");
+  }
+};
+
+/* ---------- autres dépenses ---------- */
+SHEETS.exp={
+  title:function(ss){return ss.editId?"Modifier la dépense":"Nouvelle dépense"},
+  form:function(ss){
+    var x=ss.editId?findIn(S.exp,ss.editId):null;
+    return'<form data-sheet="exp" novalidate>'+
+      fld("Description","xLabel",'<input type="text" id="xLabel" name="label" value="'+esc(x?x.label:"")+'" maxlength="80" placeholder="Ex. Tresses au salon" autocomplete="off">')+
+      '<div class="two">'+fld("Catégorie","xCat",'<select id="xCat" name="cat">'+opts(Object.keys(EXPCAT).map(function(k){return[k,EXPCAT[k]]}),x?x.cat:"salon")+"</select>")+fld("Montant ("+esc(S.currency)+")","xAmt",'<input type="text" id="xAmt" name="amount" inputmode="decimal" value="'+(x?esc(String(x.amount).replace(".",",")):"")+'" placeholder="0">')+"</div>"+
+      fld("Date","xDate",dateInput("xDate","date",x?x.date:TODAY))+
+      '<p id="formErr" role="alert"></p>'+formButtons("exp",ss.editId)+"</form>";
+  },
+  submit:function(form,ss){
+    var fd=new FormData(form),err=$("formErr"),amt=numOf(fd.get("amount")),date=dOk(fd.get("date"));
+    if(!(amt>0)){err.textContent="Indique un montant supérieur à 0.";return}
+    if(!date){err.textContent="Choisis une date.";return}
+    var o={label:String(fd.get("label")||"").trim().slice(0,80),cat:oneOf(fd.get("cat"),EXPK,"other"),amount:amt,date:date};
+    if(ss.editId){var x=findIn(S.exp,ss.editId);if(!x)return;Object.assign(x,o)}
+    else{o.id=uid();S.exp.push(o)}
+    touch();render();closeSheet();toast(ss.editId?"Dépense modifiée":"Dépense ajoutée");
+  }
+};
+
+/* ---------- photos ---------- */
+SHEETS.photo={
+  title:function(){return"Nouvelle photo"},
+  form:function(ss){
+    var mo=ss.month,an=ss.angle,months=photoMonths();
+    if(months.indexOf(mo)<0)months.push(mo);
+    return'<form data-sheet="photo" novalidate><div class="two">'+
+      fld("Mois","phMonth",'<select id="phMonth" name="month">'+opts(months.sort().map(function(k){return[k,mLabel(k)]}),mo)+"</select>")+
+      fld("Angle","phAngle",'<select id="phAngle" name="angle">'+opts(ANGLES,an)+"</select>")+"</div>"+
+      '<p class="count" id="phWarn">'+(photoFor(mo,an)?"Une photo existe déjà pour cet angle : elle sera remplacée.":"")+"</p>"+
+      fld("Photo","phFile",'<input type="file" id="phFile" name="file" accept="image/*">')+
+      '<img id="phPrev" class="big" alt="Aperçu de la photo" hidden>'+
+      fld("Note (facultatif)","phNote",ta("phNote","note",""))+
+      '<p id="formErr" role="alert"></p><div class="actions"><button class="btn primary" type="submit" id="phGo">Enregistrer la photo</button><button class="btn" type="button" data-act="close">Fermer</button></div></form>';
+  },
+  submit:function(form){
+    var fd=new FormData(form),file=form.elements.file.files[0],err=$("formErr"),btn=$("phGo");
+    if(!file){err.textContent="Choisis une photo.";return}
+    var mo=String(fd.get("month")),an=String(fd.get("angle")),note=String(fd.get("note")||"").trim().slice(0,500);
+    err.textContent="";btn.disabled=true;btn.textContent="Enregistrement…";
+    compressImage(file,1400,.8).then(function(r){
+      var old=photoFor(mo,an),id=uid()+uid();
+      return photoPut(id,r.blob).then(function(){
+        if(old){photoDelBlob(old.id);S.photos=S.photos.filter(function(p){return p.id!==old.id})}
+        S.photos.push({id:id,month:mo,angle:an,date:TODAY,note:note,w:r.w,h:r.h});
+        ui.pm=mo;touch();render();closeSheet();toast("Photo enregistrée");
+      });
+    }).catch(function(){
+      btn.disabled=false;btn.textContent="Enregistrer la photo";
+      err.textContent="Impossible d'enregistrer cette photo. Vérifie l'espace libre sur ton téléphone ou essaie une autre photo.";
+    });
+  }
+};
+SHEETS.photoview={
+  title:function(){return"Photo"},
+  form:function(ss){
+    var p=findIn(S.photos,ss.editId);
+    if(!p)return'<p class="muted">Photo introuvable.</p>';
+    var g=monthGrowth()[p.month];
+    return'<form data-sheet="photoview" novalidate><img class="big" data-pid="'+p.id+'" alt="'+esc(angLabel(p.angle)+", "+mLabel(p.month))+'">'+
+      '<p style="margin:0"><b>'+esc(angLabel(p.angle))+" · "+esc(mLabel(p.month))+'</b><br><span class="muted">Ajoutée le '+esc(dfmt(p.date))+(g&&g.len!=null?" · "+cm(g.len):"")+"</span></p>"+
+      fld("Note","pvNote",ta("pvNote","note",p.note))+
+      '<div class="actions"><button class="btn primary" type="submit">Enregistrer la note</button><button class="btn" type="button" data-act="newPhoto" data-month="'+p.month+'" data-angle="'+p.angle+'">Remplacer</button><button class="btn danger" type="button" data-act="delX" data-kind="photo" data-id="'+p.id+'">Supprimer</button><button class="btn" type="button" data-act="close">Fermer</button></div></form>';
+  },
+  submit:function(form,ss){
+    var p=findIn(S.photos,ss.editId);if(!p)return;
+    p.note=String(new FormData(form).get("note")||"").trim().slice(0,500);
+    touch();render();closeSheet();toast("Note enregistrée");
+  }
+};
+
+/* ---------- rappels : fichier agenda (.ics) ---------- */
+function icsEvents(){
+  var out=[];
+  S.events.forEach(function(e){if(e.date>=TODAY&&!e.done&&S.rem.types[e.type])out.push({uid:e.id,date:e.date,title:e.title||TYPES[e.type]})});
+  if(S.rem.monthly)for(var m=0;m<12;m++){var d=iso(Y,m,1);if(d>=TODAY)out.push({uid:"mois"+(m+1),date:d,title:"Mesure et photos du mois"})}
+  return out;
+}
+function icsEsc(s){return String(s).replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n")}
+function buildICS(){
+  var t=S.rem.time||"08:00",hh=parseInt(t.slice(0,2),10),mm=parseInt(t.slice(3,5),10),stamp=new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");
+  var L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Carnet Cheveux 2027//FR","CALSCALE:GREGORIAN","METHOD:PUBLISH","X-WR-CALNAME:Carnet cheveux 2027"];
+  icsEvents().forEach(function(e){
+    var d=e.date.replace(/-/g,""),em=hh*60+mm+15,st=d+"T"+pad(hh)+pad(mm)+"00",en=d+"T"+pad(Math.floor(em/60)%24)+pad(em%60)+"00";
+    L.push("BEGIN:VEVENT","UID:"+e.uid+"@carnet-cheveux-2027","DTSTAMP:"+stamp,"DTSTART:"+st,"DTEND:"+en,"SUMMARY:"+icsEsc(e.title),"BEGIN:VALARM","TRIGGER:PT0S","ACTION:DISPLAY","DESCRIPTION:"+icsEsc(e.title),"END:VALARM","END:VEVENT");
+  });
+  L.push("END:VCALENDAR");
+  return L.join("\r\n")+"\r\n";
+}
+
+/* ---------- partage de fichiers et de texte ---------- */
+function canShareFile(f){try{return!!(navigator.canShare&&navigator.share&&navigator.canShare({files:[f]}))}catch(e){return false}}
+function downloadBlob(name,blob){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500)}
+function deliverFile(name,mime,content){
+  var blob=new Blob([content],{type:mime}),f=null;
+  try{f=new File([blob],name,{type:mime})}catch(e){}
+  if(f&&canShareFile(f))return navigator.share({files:[f],title:name}).then(function(){return"ok"},function(e){return(e&&e.name==="AbortError")?"cancel":"blocked"});
+  try{downloadBlob(name,blob);return Promise.resolve("ok")}catch(e){return Promise.resolve("blocked")}
+}
+function copyText(text){
+  function fb(){var t=$("impText");if(t){t.value=text;t.focus();t.select();toast("Texte placé dans la case : copie-le")}else toast("Copie impossible")}
+  try{return navigator.clipboard.writeText(text).then(function(){toast("Copié")},fb)}catch(e){fb();return Promise.resolve()}
+}
+function shareText(title,text){
+  if(navigator.share)return navigator.share({title:title,text:text}).catch(function(e){if(!(e&&e.name==="AbortError"))copyText(text)});
+  return copyText(text);
+}
+
+/* ---------- sauvegarde et restauration (données + photos) ---------- */
+function blobToDataURL(b){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(r.result)};r.onerror=function(){rej(r.error)};r.readAsDataURL(b)})}
+function dataURLToBlob(u){var p=String(u).split(","),m=/data:(.*?);base64/.exec(p[0]),bin=atob(p[1]),a=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:m?m[1]:"image/jpeg"})}
+function buildBackup(){
+  var out={app:"carnet-cheveux",format:2,exported:new Date().toISOString(),state:JSON.parse(JSON.stringify(S)),photos:{}};
+  return S.photos.reduce(function(pr,p){return pr.then(function(){return photoGet(p.id).then(function(b){if(b)return blobToDataURL(b).then(function(u){out.photos[p.id]=u})}).catch(function(){})})},Promise.resolve()).then(function(){return out});
+}
+function parseBackup(o){
+  if(!o||typeof o!=="object")return null;
+  var st=(o.state&&typeof o.state==="object")?o.state:o;
+  if(!Array.isArray(st.events))return null;
+  return{state:st,photos:(o.photos&&typeof o.photos==="object")?o.photos:{}};
+}
+function pendingInfo(){return pendingImport?"Prêt à restaurer : "+pendingImport.state.events.length+" rendez-vous, "+Object.keys(pendingImport.photos).length+" photo(s)."+(Object.keys(pendingImport.photos).length?"":" Tes photos actuelles seront conservées."):""}
+function readImportFile(f){
+  var fr=new FileReader();
+  fr.onload=function(){
+    try{pendingImport=parseBackup(JSON.parse(String(fr.result)))}catch(e){pendingImport=null}
+    var i=$("impInfo");
+    if(!pendingImport)toast("Ce fichier n'est pas une sauvegarde valide");
+    else if(i)i.textContent=pendingInfo();
+  };
+  fr.onerror=function(){toast("Lecture du fichier impossible")};
+  fr.readAsText(f);
+}
+function markBackup(){S.lastBackup=TODAY;touch();if(ui.tab==="carnet"||ui.tab==="tableau")render()}
+function backupCard(){
+  var np=S.photos.length;
+  return'<section class="card"><h2>Sauvegarde</h2><p class="muted" style="margin:6px 0 0">Tes données et tes photos sont enregistrées sur ce téléphone. Fais une sauvegarde de temps en temps, et toujours avant de changer d\'appareil.</p>'+
+    '<p class="count" style="margin-top:10px">Dernière sauvegarde : '+(S.lastBackup?esc(dfmt(S.lastBackup)):"jamais")+" · "+np+" photo"+(np>1?"s":"")+" · version "+APP_VER+"</p>"+
+    '<div class="actions" style="margin-top:12px"><button class="btn primary" data-act="exportFile">Sauvegarde complète (avec photos)</button><button class="btn" data-act="exportCopy">Copier (sans photos)</button></div>'+
+    (readyFile?'<div class="banner" style="margin-top:12px"><p>Ta sauvegarde est prête.</p><button class="btn primary" data-act="shareReady">Partager le fichier</button></div>':"")+
+    '<label for="imp" style="margin-top:16px">Restaurer depuis un fichier</label><input type="file" id="imp" accept=".json,application/json"><p class="count" id="impInfo">'+esc(pendingInfo())+"</p>"+
+    '<label for="impText" style="margin-top:8px">Ou colle ta sauvegarde ici</label><textarea id="impText" placeholder="Colle ici le texte copié"></textarea>'+
+    '<div style="margin-top:10px"><button class="btn" data-act="importText">Restaurer</button></div></section>';
+}
+function doExportFile(){
+  toast("Préparation de la sauvegarde…");
+  buildBackup().then(function(o){
+    var json=JSON.stringify(o);
+    return deliverFile("carnet-cheveux-2027-sauvegarde.json","application/json",json).then(function(r){
+      if(r==="ok"){readyFile=null;markBackup();toast("Sauvegarde prête")}
+      else if(r==="blocked"){readyFile={name:"carnet-cheveux-2027-sauvegarde.json",mime:"application/json",content:json};render();toast("Touche « Partager le fichier » pour finir")}
+    });
+  }).catch(function(){toast("Sauvegarde impossible. Utilise Copier.")});
+}
+function doExportCopy(){copyText(JSON.stringify({app:"carnet-cheveux",format:2,exported:new Date().toISOString(),state:S,photos:{}}))}
+function doImport(btn){
+  var p=pendingImport;
+  if(!p){
+    var t=$("impText"),tx=t?t.value.trim():"";
+    if(!tx){toast("Choisis un fichier ou colle ta sauvegarde");return}
+    try{p=parseBackup(JSON.parse(tx))}catch(e){p=null}
+    if(!p){toast("Ce texte n'est pas une sauvegarde valide");return}
+  }
+  if(!btn.dataset.armed){
+    btn.dataset.armed="1";btn.classList.add("armed");btn.textContent="Confirmer : remplacer mes données";
+    clearTimeout(impArm);impArm=setTimeout(function(){if(btn.isConnected){delete btn.dataset.armed;btn.classList.remove("armed");btn.textContent="Restaurer"}},5000);
+    return;
+  }
+  try{localStorage.setItem(LS+"-avant-restauration",JSON.stringify(S))}catch(e){}
+  var ids=Object.keys(p.photos),keep=!ids.length,chain=Promise.resolve();
+  if(!keep){
+    chain=ids.reduce(function(pr,id){return pr.then(function(){return photoPut(id,dataURLToBlob(p.photos[id]))})},Promise.resolve())
+      .then(function(){return photoKeys()})
+      .then(function(keys){return Promise.all(keys.filter(function(k){return ids.indexOf(k)<0}).map(function(k){return photoDelBlob(k)}))});
+  }
+  chain.then(function(){
+    var old=S.photos,ns=normalize(p.state);
+    ns.photos=keep?old:ns.photos.filter(function(x){return ids.indexOf(x.id)>-1});
+    Object.keys(purl).forEach(dropURL);
+    S=ns;pendingImport=null;touch();render();toast("Sauvegarde restaurée");
+  }).catch(function(){toast("La restauration a échoué. Tes données actuelles n'ont pas été modifiées.")});
+}
+function registerSW(){try{if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0)navigator.serviceWorker.register("sw.js")}catch(e){}}
+function persistStore(){try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}}
+
+/* ---------- bouton flottant selon l'onglet ---------- */
+function fabInfo(){
+  var t=ui.tab;
+  if(t==="mois"||t==="annee")return{label:"Ajouter",run:function(){openSheet(defaultDate())}};
+  if(t==="paiements")return{label:"Dépense",run:function(){openX("exp")}};
+  if(t==="croissance")return{label:"Mesure",run:function(){openX("growth")}};
+  if(t==="photos")return{label:"Photo",run:function(){openX("photo",null,{month:ui.pm,angle:"front"})}};
+  if(t==="wash")return{label:"Wash day",run:newWash};
+  if(t==="styles")return{label:"Coiffure",run:function(){openX("style")}};
+  if(t==="stock")return{label:"Produit",run:function(){openX("inv")}};
+  return null;
+}
+
+/* ---------- actions (clics) ---------- */
+var ACTS={
+  goTab:function(b){ui.tab=b.dataset.tab;render();window.scrollTo(0,0)},
+  newGrowth:function(){openX("growth")},
+  editGrowth:function(b){openX("growth",b.dataset.id)},
+  newPhoto:function(b){var c=TODAY.slice(0,7);openX("photo",null,{month:b.dataset.month||(photoMonths().indexOf(c)>-1?c:ui.pm||"2027-01"),angle:b.dataset.angle||"front"})},
+  photoOpen:function(b){openX("photoview",b.dataset.id)},
+  pmonth:function(b){ui.pm=b.dataset.m;render()},
+  cmpAngle:function(b){ui.cmpAngle=b.dataset.angle;ui.cmpA=null;ui.cmpB=null;render()},
+  newWash:newWash,
+  editWash:function(b){var w=findIn(S.washes,b.dataset.id);if(w)openX("wash",w.id,{steps:w.steps.map(function(s){return{l:s.l,d:s.d}})})},
+  washTpl:function(){openX("washtpl",null,{tpl:S.washTpl.map(function(t){return{id:t.id,l:t.l}})})},
+  tplUp:function(b){syncTpl();var i=Number(b.dataset.i),t=sheetState.tpl;if(i>0){var x=t[i];t[i]=t[i-1];t[i-1]=x}renderSheet()},
+  tplDown:function(b){syncTpl();var i=Number(b.dataset.i),t=sheetState.tpl;if(i<t.length-1){var x=t[i];t[i]=t[i+1];t[i+1]=x}renderSheet()},
+  tplDel:function(b){syncTpl();sheetState.tpl.splice(Number(b.dataset.i),1);renderSheet()},
+  tplAdd:function(){syncTpl();sheetState.tpl.push({id:uid(),l:""});renderSheet();var ins=$("sheetForm").querySelectorAll('input[name^="t_"]');if(ins.length)ins[ins.length-1].focus()},
+  tplReset:function(){sheetState.tpl=defWash();renderSheet()},
+  checkAll:function(b){var f=b.closest("form"),bx=f.querySelectorAll('input[type=checkbox][name^="s"]'),all=Array.prototype.every.call(bx,function(x){return x.checked});bx.forEach(function(x){x.checked=!all})},
+  newStyle:function(){openX("style")},
+  editStyle:function(b){openX("style",b.dataset.id)},
+  endStyle:function(b){openX("style",b.dataset.id,{endNow:true})},
+  sugStyle:function(b){var i=$("stName");if(i){i.value=b.dataset.name;i.focus()}},
+  newInv:function(){openX("inv")},
+  editInv:function(b){openX("inv",b.dataset.id)},
+  invCat:function(b){ui.invCat=b.dataset.cat;render()},
+  newExp:function(){openX("exp")},
+  editExp:function(b){openX("exp",b.dataset.id)},
+  clearRate:function(b){var n=b.dataset.name,f=b.closest("form");f.querySelectorAll('input[name="'+n+'"]').forEach(function(x){x.checked=false});var c=$("cap_"+n);if(c)c.textContent=""},
+  delX:function(b){
+    if(!b.dataset.armed){b.dataset.armed="1";b.classList.add("armed");b.textContent="Confirmer la suppression";clearTimeout(armTimer);armTimer=setTimeout(function(){if(b.isConnected){delete b.dataset.armed;b.classList.remove("armed");b.textContent="Supprimer"}},4000);return}
+    var k=b.dataset.kind,id=b.dataset.id;
+    if(k==="photo"){photoDelBlob(id);S.photos=S.photos.filter(function(p){return p.id!==id})}
+    else if(COLL[k])S[COLL[k]]=S[COLL[k]].filter(function(x){return x.id!==id});
+    touch();render();closeSheet();toast("Supprimé");
+  },
+  reportOpen:function(b){var m=b.dataset.m;ui.rm=parseInt(m.slice(5),10)-1;S.reportSeen=m;touch();render();var c=$("reportCard");if(c)c.scrollIntoView({block:"start"})},
+  repShare:function(){var mi=ui.rm!=null?ui.rm:defReportMonth(),mk="2027-"+pad(mi+1);shareText("Bilan cheveux - "+mLabel(mk),reportText(mk))},
+  icsShare:function(){
+    if(!icsEvents().length){toast("Aucun soin à ajouter. Prépare d'abord ta routine.");return}
+    deliverFile("carnet-cheveux-rappels.ics","text/calendar",buildICS()).then(function(r){if(r==="blocked")toast("Partage impossible ici. Ouvre l'app dans Safari et réessaie.")});
+  },
+  shareReady:function(){
+    var r=readyFile;if(!r)return;
+    deliverFile(r.name,r.mime,r.content).then(function(x){
+      if(x==="ok"){readyFile=null;markBackup();toast("Sauvegarde partagée")}
+      else if(x==="blocked")toast("Le partage n'est pas disponible ici. Utilise Copier (sans photos).");
+    });
+  }
+};
+
+/* ---------- saisie : champs hors formulaires et formulaires de feuille ---------- */
+function xInput(e){
+  var t=e.target,id=t.id||"",ch=e.type==="change";
+  if(t.type==="radio"&&t.closest&&t.closest(".rate")){
+    var g=t.closest(".rate"),lab=(g.dataset.labels||"").split("|"),cp=$("cap_"+t.name);
+    if(cp)cp.textContent=lab[parseInt(t.value,10)-1]||"";
+    return true;
+  }
+  if(id==="goal"){if(ch){var v=numOf(t.value);S.goal=(v>0&&v<400)?v:null;touch();render()}return true}
+  if(id==="repM"){if(ch){ui.rm=parseInt(t.value,10);var mk="2027-"+pad(ui.rm+1);if(mk===prevMonthKey())S.reportSeen=mk;touch();render()}return true}
+  if(id==="cmpA"||id==="cmpB"){if(ch){ui[id]=t.value;render()}return true}
+  if(id==="remIn"||id==="remMonthly"||id==="remTime"||id.indexOf("remT_")===0){
+    if(ch){
+      if(id==="remIn")S.rem.inApp=t.checked;
+      else if(id==="remMonthly")S.rem.monthly=t.checked;
+      else if(id==="remTime"){if(/^\d{2}:\d{2}$/.test(t.value))S.rem.time=t.value}
+      else S.rem.types[id.slice(5)]=t.checked;
+      touch();render();
+    }
+    return true;
+  }
+  if(id==="phFile"){
+    var f=t.files&&t.files[0],im=$("phPrev");
+    if(f&&im){im.src=URL.createObjectURL(f);im.hidden=false}
+    return true;
+  }
+  if(id==="phMonth"||id==="phAngle"){
+    var w=$("phWarn");
+    if(w)w.textContent=photoFor($("phMonth").value,$("phAngle").value)?"Une photo existe déjà pour cet angle : elle sera remplacée.":"";
+    return true;
+  }
+  return false;
+}
+
+render();cloud="local";setStatus();registerSW();persistStore();
 })();
 </script>
 </body>

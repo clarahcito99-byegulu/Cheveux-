@@ -1,6 +1,6 @@
 // Service worker : garde l'application disponible sans connexion.
-// Pour forcer une mise a jour apres modification des fichiers, change le numero de VERSION.
-var VERSION = "carnet-cheveux-v2";
+// La page est rechargee depuis le reseau quand il y en a un, donc les mises a jour arrivent seules.
+var VERSION = "carnet-cheveux-v3";
 var FILES = [
   "./", "index.html", "manifest.webmanifest",
   "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "favicon-32.png",
@@ -15,15 +15,18 @@ self.addEventListener("activate", function (e) {
   }).then(function () { return self.clients.claim(); }));
 });
 self.addEventListener("fetch", function (e) {
-  var req = e.request;
-  if (req.method !== "GET" || new URL(req.url).origin !== self.location.origin) return;
+  var req = e.request, url = new URL(req.url);
+  if (req.method !== "GET" || url.origin !== self.location.origin) return;
+  var isPage = req.mode === "navigate" || /\/(index\.html)?$/.test(url.pathname) || /sw\.js$/.test(url.pathname);
   e.respondWith(caches.open(VERSION).then(function (cache) {
-    return cache.match(req, { ignoreSearch: true }).then(function (hit) {
-      var net = fetch(req).then(function (res) {
+    if (isPage) {
+      return fetch(req, { cache: "no-cache" }).then(function (res) {
         if (res && res.ok) cache.put(req, res.clone());
         return res;
-      }).catch(function () { return hit || cache.match("index.html"); });
-      return hit || net;
+      }).catch(function () { return cache.match(req, { ignoreSearch: true }).then(function (h) { return h || cache.match("index.html"); }); });
+    }
+    return cache.match(req, { ignoreSearch: true }).then(function (hit) {
+      return hit || fetch(req).then(function (res) { if (res && res.ok) cache.put(req, res.clone()); return res; });
     });
   }));
 });
